@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تواصل معنا · N1 Co-work Space</title>
+<meta name="description" content="تواصل مع N1 Co-work Space في الأغواط: توطين المقر الاجتماعي، استشارة في الشكل القانوني، أو مكتب في فضاء العمل المشترك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&family=Poppins:wght@500;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5f1,#0b0b0c);--card:light-dark(#fff,#151517);--fg:light-dark(#111113,#f3f3f1);--mfg:light-dark(#62625f,#a1a19c);
+--hair:light-dark(rgb(17 17 19/.08),rgb(255 255 255/.09));--soft:light-dark(#f0eee8,#1d1d20);
+--y:#f5c400;--y2:#ffd84a;--r:#e30613;--ok:#1f9d55;--night:#0b0b0c;
+--sh:0 1px 2px rgb(0 0 0/.04),0 12px 36px -14px rgb(0 0 0/.22);--sh-lg:0 2px 4px rgb(0 0 0/.05),0 30px 70px -24px rgb(0 0 0/.35);
+--h:"Tajawal","Poppins",Tahoma,sans-serif;--b:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;--lat:"Poppins",Arial,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--h);font-weight:800;letter-spacing:normal;word-spacing:.06em}
+h1{font-size:clamp(31px,5vw,56px);line-height:1.5;margin:0 0 14px}
+h3{font-size:18px;line-height:1.55;margin:0 0 6px}
+p{margin:0 0 12px}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2.5px solid var(--y);outline-offset:3px;border-radius:8px}
+.in{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,18px);padding-right:max(5vw,18px)}
+
+nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--hair)}
+nav .in{display:flex;align-items:center;gap:20px;padding-block:10px;padding-inline:max(5vw,18px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);margin-inline-end:auto}
+.logo svg{width:56px;height:34px;color:var(--fg)}
+.wm{font:800 20px/1 var(--lat);direction:ltr;unicode-bidi:isolate;white-space:nowrap}.wm b{color:var(--y)}
+.wm small{display:flex;align-items:center;gap:7px;font:600 9.5px/1.7 var(--lat);letter-spacing:.42em;color:var(--mfg);margin-top:3px}
+.wm small::before,.wm small::after{content:"";flex:1;height:2.5px;border-radius:2px;background:var(--y)}
+.back{color:var(--mfg);text-decoration:none;font-weight:500;padding:9px 14px;border-radius:999px}
+.back:hover{color:var(--fg);background:var(--soft)}
+
+.hero{position:relative;background:var(--night);color:#fff;overflow:hidden;isolation:isolate;padding-bottom:clamp(120px,14vw,170px)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(520px circle at var(--gx,70%) var(--gy,30%),rgb(245 196 0/.16),transparent 65%),radial-gradient(900px 500px at 10% 110%,rgb(227 6 19/.10),transparent 60%)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:#bdbdb7;margin-bottom:12px}
+.eyebrow i{display:inline-block;width:28px;height:2px;background:var(--y);border-radius:2px}
+.hero p{color:#c9c9c3;max-width:58ch;font-size:clamp(17px,1.5vw,19px)}
+
+.wrap{margin-top:clamp(-140px,-12vw,-100px);padding-top:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{position:relative;background:var(--card);border-radius:22px;box-shadow:var(--sh-lg),inset 0 0 0 1px var(--hair);isolation:isolate}
+.spot{--mx:50%;--my:50%}
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(280px circle at var(--mx) var(--my),color-mix(in srgb,var(--y) 20%,transparent),transparent 70%);opacity:0;transition:opacity .35s}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;background:radial-gradient(220px circle at var(--mx) var(--my),var(--y),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s}
+.spot:hover::before,.spot:hover::after{opacity:1}
+
+form.card{padding:clamp(22px,3vw,38px)}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:560px){.fields{grid-template-columns:minmax(0,1fr)}}
+.full{grid-column:1/-1}
+label{display:block;font-weight:500;font-size:14.5px;margin-bottom:7px;color:var(--mfg)}
+label b{color:var(--r);font-weight:700}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--fg);background:var(--soft);border:1px solid transparent;border-radius:14px;padding:12px 14px;min-height:52px;transition:border-color .25s,box-shadow .25s,background .25s}
+textarea{min-height:120px;resize:vertical}
+input[type=tel],input[type=email]{direction:ltr;text-align:right;font-family:var(--lat)}
+input:hover,select:hover,textarea:hover{border-color:var(--hair)}
+input:focus,select:focus,textarea:focus{outline:none;background:var(--card);border-color:var(--y);box-shadow:0 0 0 4px rgb(245 196 0/.22)}
+.field.bad input,.field.bad select{border-color:var(--r);box-shadow:0 0 0 4px rgb(227 6 19/.14)}
+.err{display:block;color:var(--r);font-size:13.5px;margin-top:6px;min-height:0}
+.help{display:block;color:var(--mfg);font-size:13px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{margin:0;color:var(--fg)}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 16px;border-radius:999px;background:var(--soft);cursor:pointer;font-weight:500;transition:background .25s,box-shadow .25s}
+.chips span:hover{box-shadow:inset 0 0 0 1px var(--hair)}
+.chips input:checked+span{background:var(--y);color:#111;font-weight:700}
+.chips input:focus-visible+span{outline:2.5px solid var(--y);outline-offset:2px}
+.attach{display:none;background:var(--soft);border-radius:16px;padding:16px 18px}
+.attach.on{display:block}
+.attach .row{display:flex;gap:12px;align-items:flex-start}
+.attach input{width:22px;height:22px;min-height:0;margin-top:4px;accent-color:#111;flex:none}
+.attach label{margin:0;color:var(--fg);font-weight:700}
+.attach ul{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 18px;font-size:14px;color:var(--mfg)}
+.attach li b{display:block;color:var(--fg);font-family:var(--lat);font-weight:600}
+.attach li b.ar{font-family:var(--h)}
+.trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0;pointer-events:none}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:24px}
+.note{font-size:13px;color:var(--mfg);margin:0}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 30px;border-radius:999px;background:var(--y);color:#111;border:0;font:700 17px/1.5 var(--h);text-decoration:none;cursor:pointer;box-shadow:0 8px 24px -10px rgb(245 196 0/.7),inset 0 1px 0 rgb(255 255 255/.5);transition:box-shadow .3s var(--ease),background .3s,transform .2s}
+.btn:hover{background:var(--y2);box-shadow:0 14px 34px -10px rgb(245 196 0/.85)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.7;cursor:progress}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgb(0 0 0/.25);border-top-color:#111;display:none;animation:sp .8s linear infinite}
+.btn.busy .spin{display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.status{display:none;align-items:flex-start;gap:12px;border-radius:16px;padding:16px 18px;margin-top:20px;font-size:15px}
+.status.show{display:flex}
+.status.ok{background:color-mix(in srgb,var(--ok) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ok) 40%,transparent)}
+.status.ok svg{color:var(--ok)}
+.status.no{background:color-mix(in srgb,var(--r) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--r) 35%,transparent)}
+.status.no svg{color:var(--r)}
+.status b{display:block}
+
+aside .card{padding:26px}
+aside{display:grid;gap:20px}
+.side{background:#111113;color:#f3f3f1;overflow:hidden}
+.side::after{content:"";position:absolute;inset:auto -20% -60% auto;width:360px;height:360px;background:radial-gradient(circle,rgb(245 196 0/.22),transparent 65%);pointer-events:none;z-index:-1}
+.side .price{font:600 clamp(30px,3.6vw,40px)/1.3 var(--lat);margin:4px 0}
+.side .per{color:#a9a9a3;font-size:14px}
+.side ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.side li{display:flex;gap:10px;align-items:flex-start;color:#deded8}
+.side li svg{color:var(--y);margin-top:5px}
+.steps{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:14px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;color:var(--mfg);font-size:15px}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);font:600 14px var(--lat);color:var(--fg)}
+footer{font-size:14px;color:var(--mfg);text-align:center;padding:30px 18px 50px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="milestone" viewBox="0 0 200 120"><path d="M2 104 L74 92 L74 97 Z M198 104 L126 92 L126 97 Z" fill="currentColor"/><path d="M0 104 H200" stroke="currentColor" stroke-width="3"/><path d="M76 58 H124 L129 99 Q129 102 126 102 H74 Q71 102 71 99 Z" fill="#fff" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M110 58 H124 L129 99 Q129 102 126 102 H113 Z" fill="#e4e4e4"/><path d="M76 58 Q76 14 100 14 Q124 14 124 58 Z" fill="#e30613" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M86 30 Q92 20 102 18" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/><text x="100" y="49" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="800" font-size="20" fill="#fff">N1</text><text x="97" y="86" text-anchor="middle" font-family="Arial Narrow,Arial,sans-serif" font-weight="700" font-size="15" fill="#555">001-24</text></symbol></svg>
+
+<nav aria-label="التنقّل الرئيسي"><div class="in">
+<a class="logo" href="index.html" aria-label="N1 Co-work Space، الصفحة الرئيسية"><svg viewBox="0 0 200 120" aria-hidden="true"><use href="#milestone"/></svg><span class="wm"><b>N</b>1 <b>Co</b>-work<small>SPACE</small></span></a>
+<a class="back" href="index.html">→ العودة إلى الأداة</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="in">
+<div class="eyebrow"><i></i>تواصل معنا</div>
+<h1>أخبرنا عن مشروعك، ونتصل بك خلال يوم عمل</h1>
+<p>توطين مقرّك الاجتماعي، أو مراجعة الشكل القانوني قبل الموثّق، أو مكتب في فضاء العمل المشترك بالأغواط. اترك معلوماتك وسنعود إليك.</p>
+</div></header>
+
+<main class="band wrap"><div class="in grid">
+<form class="card spot" id="cf" novalidate aria-describedby="status">
+<div class="fields">
+<div class="field"><label for="name">الاسم الكامل <b aria-hidden="true">*</b></label><input id="name" name="name" autocomplete="name" required aria-describedby="name-e"><span class="err" id="name-e" aria-live="polite"></span></div>
+<div class="field"><label for="phone">رقم الهاتف <b aria-hidden="true">*</b></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xx xx xx" required aria-describedby="phone-h phone-e"><span class="help" id="phone-h">رقم جزائري، مثل 0661 23 45 67</span><span class="err" id="phone-e" aria-live="polite"></span></div>
+<div class="field full"><label for="email">البريد الإلكتروني (اختياري)</label><input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="email-e"><span class="err" id="email-e" aria-live="polite"></span></div>
+<fieldset class="field full" style="border:0;margin:0;padding:0"><legend style="padding:0;margin-bottom:8px"><label style="margin:0">الخدمة المطلوبة</label></legend>
+<div class="chips">
+<label><input type="radio" name="service" value="توطين المقر الاجتماعي" checked><span>توطين المقر الاجتماعي</span></label>
+<label><input type="radio" name="service" value="استشارة في الشكل القانوني"><span>استشارة في الشكل القانوني</span></label>
+<label><input type="radio" name="service" value="كراء مكتب في فضاء العمل"><span>كراء مكتب</span></label>
+<label><input type="radio" name="service" value="أخرى"><span>أخرى</span></label>
+</div></fieldset>
+<div class="field full"><label for="msg">رسالتك (اختياري)</label><textarea id="msg" name="message" placeholder="مثال: أريد فتح SARL مع شريكين في مجال التجارة، متى يمكنني المرور؟"></textarea></div>
+<div class="full attach" id="attach"><div class="row"><input type="checkbox" id="att" checked><div><label for="att">أرفق نتيجة الأداة برسالتي</label><span class="help" style="margin-top:2px">لنحضّر لك الإجابة قبل الاتصال.</span>
+<ul id="att-l"></ul></div></div></div>
+<label class="trap" aria-hidden="true">لا تملأ هذا الحقل<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>
+</div>
+<div class="actions"><button class="btn" id="send" type="submit"><span class="spin" aria-hidden="true"></span><span id="send-t">أرسل طلبي</span></button>
+<p class="note">نستعمل معلوماتك للرد على طلبك فقط، ولا نشاركها مع أحد.</p></div>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+</form>
+
+<aside>
+<div class="card side spot"><h3>التوطين في N1 Co-work Space</h3>
+<div class="price">8,000 دج</div><div class="per">شهرياً، + 8,000 دج لتسجيل العقد عند الموثّق</div>
+<ul><li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>عنوان رسمي صالح لفتح السجل التجاري</span></li>
+<li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>أقل بكثير من كراء محل لمجرد العقد</span></li>
+<li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>مراجعة الشكل القانوني معك قبل الموثّق</span></li></ul></div>
+<div class="card spot"><h3>ماذا يحدث بعد الإرسال؟</h3>
+<ol class="steps"><li>يصلنا طلبك فوراً بالبريد.</li><li>نتصل بك خلال يوم عمل لنفهم مشروعك.</li><li>نحدّد معك موعداً في الأغواط لتوقيع عقد التوطين.</li></ol></div>
+</aside>
+</div></main>
+
+<footer>N1 Co-work Space · الأغواط · <a href="index.html" style="color:inherit">أداة اختيار الشكل القانوني</a></footer>
+
+<script>
+{
+/* ===== إعداد البريد: ضع هنا مفتاح Web3Forms (access key) الذي يصلك على بريدك من web3forms.com ===== */
+const ACCESS_KEY='YOUR-WEB3FORMS-ACCESS-KEY';
+
+const $=id=>document.getElementById(id);
+const ICON={ok:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>',no:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 17h.01"/></svg>'};
+const status=(k,t,s)=>{const e=$('status');e.className='status show '+k;e.innerHTML=ICON[k]+`<div><b>${t}</b>${s||''}</div>`};
+
+/* نتيجة الأداة المحفوظة في المتصفح */
+let result=null;try{result=JSON.parse(localStorage.getItem('n1-legal-form-result'))}catch(e){}
+if(result&&result.form){
+ $('attach').classList.add('on');
+ const nf=n=>Math.round(n).toLocaleString('en-US')+' دج';
+ const rows=[['الشكل المقترح',result.form,1],['النشاط',result.activity,1],['عدد الشركاء',result.partners],['رقم الأعمال',nf(result.ca)],['الضرائب السنوية',nf(result.tax)]];
+ $('att-l').innerHTML=rows.filter(r=>r[1]!=null&&r[1]!=='').map(([k,v,a])=>`<li>${k}<b class="${a?'ar':''}">${String(v).replace(/[<>&]/g,'')}</b></li>`).join('');
+}
+
+/* التحقق من الحقول */
+const phoneOk=v=>/^(?:\+?213|0)(5|6|7)\d{8}$/.test(v.replace(/[\s.-]/g,''))||/^(?:\+?213|0)[2-4]\d{7}$/.test(v.replace(/[\s.-]/g,''));
+const emailOk=v=>!v||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+const rules={name:v=>v.trim().length>=3||'اكتب اسمك الكامل.',phone:v=>phoneOk(v)||'رقم الهاتف غير صحيح. اكتب رقماً جزائرياً من 10 أرقام يبدأ بـ 05 أو 06 أو 07.',email:v=>emailOk(v.trim())||'البريد الإلكتروني غير صحيح.'};
+function check(id){const el=$(id),r=rules[id](el.value),f=el.closest('.field');const bad=r!==true;f.classList.toggle('bad',bad);el.setAttribute('aria-invalid',bad);$(id+'-e').textContent=bad?r:'';return !bad}
+Object.keys(rules).forEach(id=>{$(id).addEventListener('blur',()=>{if($(id).value)check(id)});$(id).addEventListener('input',()=>{if($(id).closest('.field').classList.contains('bad'))check(id)})});
+
+$('cf').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const okAll=Object.keys(rules).map(check).every(Boolean);
+ if(!okAll){const first=document.querySelector('.field.bad input');if(first)first.focus();return}
+ const fd=new FormData($('cf'));
+ if(fd.get('botcheck'))return;
+ const data={
+  access_key:ACCESS_KEY,
+  subject:`طلب جديد من ${fd.get('name').trim()} · ${fd.get('service')}`,
+  from_name:'N1 Co-work Space · موقع الأداة',
+  'الاسم':fd.get('name').trim(),
+  'الهاتف':fd.get('phone').trim(),
+  'البريد الإلكتروني':fd.get('email').trim()||'—',
+  'الخدمة المطلوبة':fd.get('service'),
+  'الرسالة':fd.get('message').trim()||'—'
+ };
+ if(fd.get('email').trim())data.replyto=fd.get('email').trim();
+ if(result&&result.form&&$('att').checked){
+  data['نتيجة الأداة: الشكل المقترح']=result.form;
+  data['نتيجة الأداة: النشاط']=result.activity||'—';
+  data['نتيجة الأداة: عدد الشركاء']=result.partners;
+  data['نتيجة الأداة: رقم الأعمال']=Math.round(result.ca).toLocaleString('en-US')+' دج';
+  data['نتيجة الأداة: الضرائب السنوية']=Math.round(result.tax).toLocaleString('en-US')+' دج';
+ }
+ if(ACCESS_KEY.startsWith('YOUR-')){status('no','النموذج غير مفعّل بعد.','<span>صاحب الموقع لم يضف مفتاح البريد. اتصل بنا مباشرة في انتظار ذلك.</span>');return}
+ const btn=$('send');btn.disabled=true;btn.classList.add('busy');$('send-t').textContent='جارٍ الإرسال…';
+ try{
+  const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+  const j=await res.json().catch(()=>({}));
+  if(res.ok&&j.success){
+   status('ok','وصلنا طلبك، شكراً لك.',`<span>سنتصل بك على ${data['الهاتف']} خلال يوم عمل.</span>`);
+   $('cf').reset();$('attach').classList.remove('on');
+  }else throw new Error(j.message||res.status);
+ }catch(err){
+  status('no','لم يُرسَل الطلب.','<span>تحقّق من اتصالك بالإنترنت ثم أعد المحاولة. معلوماتك ما زالت في النموذج.</span>');
+ }finally{btn.disabled=false;btn.classList.remove('busy');$('send-t').textContent='أرسل طلبي'}
+});
+
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.spot');if(!c)return;const b=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-b.left)+'px');c.style.setProperty('--my',(e.clientY-b.top)+'px')},{passive:true});
+const hero=document.querySelector('.hero');
+hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();hero.style.setProperty('--gx',((e.clientX-b.left)/b.width*100).toFixed(1)+'%');hero.style.setProperty('--gy',((e.clientY-b.top)/b.height*100).toFixed(1)+'%')},{passive:true});
+}
+</script>
+</body>
+</html>
