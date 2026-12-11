@@ -212,7 +212,7 @@ footer ol{padding-inline-start:20px;margin:8px 0 0;display:grid;gap:4px}
 
 <nav aria-label="التنقّل الرئيسي"><div class="in">
 <a class="logo" href="#top" aria-label="N1 Co-work Space، الأغواط"><svg viewBox="0 0 200 120" aria-hidden="true"><use href="#milestone"/></svg><span class="wm"><b>N</b>1 <b>Co</b>-work<small>SPACE</small></span></a>
-<div class="links"><a href="#tool">التوصية</a><a href="#tax">الضرائب</a><a href="#cost">التأسيس</a><a href="#steps">الخطوات</a><a href="contact.html">تواصل معنا</a></div>
+<div class="links"><a href="#tool">التوصية</a><a href="#tax">الضرائب</a><a href="#cost">التأسيس</a><a href="#steps">الخطوات</a><a href="booking.html">احجز</a><a href="contact.html">تواصل معنا</a></div>
 <a class="btn shine" href="contact.html">احجز توطين مقرّك</a>
 </div><i class="prog" id="prog" aria-hidden="true"></i></nav>
 
@@ -310,7 +310,7 @@ footer ol{padding-inline-start:20px;margin:8px 0 0;display:grid;gap:4px}
 <section class="band final"><div class="in">
 <h2>راجع اختيارك معنا قبل أن تذهب إلى الموثّق</h2>
 <p>في N1 Co-work Space بالأغواط نراجع معك الشكل المناسب، ونوفّر لك عقد التوطين الذي تحتاجه لفتح السجل التجاري، بـ 8,000 دج شهرياً.</p>
-<div class="ctas" style="justify-content:center;margin:0"><a class="btn shine mag" href="contact.html">تواصل معنا <span class="arr">←</span></a><a class="btn ghost" href="#tool">أعد الحساب بأرقامك</a></div>
+<div class="ctas" style="justify-content:center;margin:0"><a class="btn shine mag" href="booking.html?s=expert&amp;who=legal&amp;topic=%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B4%D9%83%D9%84%20%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A">احجز جلسة مع الخبير <span class="arr">←</span></a><a class="btn ghost" href="contact.html">تواصل معنا</a></div>
 </div></section>
 </main>
 
@@ -450,7 +450,7 @@ function render(){
   ${r.warn?`<div class="warn">${ic('warn')}<span>${r.warn}</span></div>`:''}<ul>${r.why.map(w=>`<li>${ic('check')}<span>${w}</span></li>`).join('')}</ul>
   <div class="figs"><div><b id="fig-total">${fmt(t.total)}</b><span>ضرائب واشتراكات / سنة</span></div><div><b id="fig-net">${fmt(t.net)}</b><span>يبقى لك / سنة</span></div><div><b>${rng(setup(r.main))}</b><span>رسوم التأسيس</span></div></div>
   ${r.alt?`<p class="alt">البديل: <b>${F[r.alt].n}</b>. ${ALT[r.alt]||''}</p>`:''}
-  <div class="ctarow"><a class="btn" href="#tax">قارن الضرائب <span class="arr">←</span></a><a class="btn ghost" href="contact.html">ناقشها معنا</a></div>`}
+  <div class="ctarow"><a class="btn" href="#tax">قارن الضرائب <span class="arr">←</span></a><a class="btn ghost" href="booking.html?s=expert&amp;who=legal&amp;topic=%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B4%D9%83%D9%84%20%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A">احجز جلسة مع الخبير القانوني</a></div>`}
 
  const rows=ORDER.map(f=>({f,no:eligible(f,v),t:taxes(f,v)}));
  const ok=rows.filter(x=>!x.no).sort((a,b)=>a.t.total-b.t.total),bad=rows.filter(x=>x.no);

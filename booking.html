@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>احجز في N1 Co-work Space</title>
+<meta name="description" content="احجز مكتباً أو قاعة اجتماعات أو جلسة مع الخبير القانوني في N1 Co-work Space بالأغواط: اختر اليوم والساعة والموضوع، واطّلع على السعر التقديري فوراً.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&family=Poppins:wght@500;600;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.28/dist/lenis.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f5f1,#0b0b0c);--card:light-dark(#fff,#151517);--fg:light-dark(#111113,#f3f3f1);--mfg:light-dark(#62625f,#a1a19c);
+--hair:light-dark(rgb(17 17 19/.08),rgb(255 255 255/.09));--soft:light-dark(#f0eee8,#1d1d20);--soft2:light-dark(#e7e4db,#26262a);
+--y:#f5c400;--y2:#ffd84a;--r:#e30613;--ok:#1f9d55;--night:#0b0b0c;
+--sh:0 1px 2px rgb(0 0 0/.04),0 12px 36px -14px rgb(0 0 0/.22);--sh-lg:0 2px 4px rgb(0 0 0/.05),0 30px 70px -24px rgb(0 0 0/.35);
+--h:"Tajawal","Poppins",Tahoma,sans-serif;--b:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;--lat:"Poppins",Arial,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+html.lenis{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 var(--b);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:var(--h);font-weight:800;letter-spacing:normal;word-spacing:.06em}
+h1{font-size:clamp(31px,5vw,56px);line-height:1.5;margin:0 0 14px}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.45;margin:0}
+h3{font-size:18px;line-height:1.55;margin:0 0 6px}
+p{margin:0 0 12px}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2.5px solid var(--y);outline-offset:3px;border-radius:8px}
+button{font:inherit;color:inherit}
+.in{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,18px);padding-right:max(5vw,18px)}
+
+nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--hair)}
+nav .in{display:flex;align-items:center;gap:6px;padding-block:10px;padding-inline:max(5vw,18px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);margin-inline-end:auto}
+.logo svg{width:56px;height:34px;color:var(--fg)}
+.wm{font:800 20px/1 var(--lat);direction:ltr;unicode-bidi:isolate;white-space:nowrap}.wm b{color:var(--y)}
+.wm small{display:flex;align-items:center;gap:7px;font:600 9.5px/1.7 var(--lat);letter-spacing:.42em;color:var(--mfg);margin-top:3px}
+.wm small::before,.wm small::after{content:"";flex:1;height:2.5px;border-radius:2px;background:var(--y)}
+nav .links{display:flex;gap:4px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+nav .links a{color:var(--mfg);text-decoration:none;font-weight:500;font-size:15px;padding:9px 14px;border-radius:999px;transition:color .25s,background .25s}
+nav .links a:hover{color:var(--fg);background:var(--soft)}
+nav .links a[aria-current]{color:#111;background:var(--y);font-weight:700}
+@media(max-width:700px){nav .links{order:3;width:100%}}
+
+.hero{position:relative;background:var(--night);color:#fff;overflow:hidden;isolation:isolate;padding-bottom:clamp(120px,14vw,170px)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(520px circle at var(--gx,70%) var(--gy,30%),rgb(245 196 0/.16),transparent 65%),radial-gradient(900px 500px at 10% 110%,rgb(227 6 19/.10),transparent 60%)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--mfg);margin-bottom:10px}
+.hero .eyebrow{color:#bdbdb7}
+.eyebrow i{display:inline-block;width:28px;height:2px;background:var(--y);border-radius:2px}
+.hero p{color:#c9c9c3;max-width:60ch;font-size:clamp(17px,1.5vw,19px)}
+
+.wrap{margin-top:clamp(-140px,-12vw,-100px);padding-top:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{position:relative;background:var(--card);border-radius:22px;box-shadow:var(--sh-lg),inset 0 0 0 1px var(--hair);isolation:isolate}
+.spot{--mx:50%;--my:50%}
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(280px circle at var(--mx) var(--my),color-mix(in srgb,var(--y) 20%,transparent),transparent 70%);opacity:0;transition:opacity .35s}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;padding:1px;background:radial-gradient(220px circle at var(--mx) var(--my),var(--y),transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s}
+.spot:hover::before,.spot:hover::after{opacity:1}
+
+.flow{display:grid;gap:22px}
+.step{padding:clamp(20px,2.8vw,32px)}
+.step .hd{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.num{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--soft);font:600 15px var(--lat);flex:none;transition:background .3s,color .3s}
+.step.done .num{background:var(--y);color:#111}
+.step .hd p{margin:0;color:var(--mfg);font-size:14px}
+.step.locked{opacity:.45;pointer-events:none}
+.step.locked .body{filter:grayscale(1)}
+
+/* service cards */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:640px){.svc{grid-template-columns:minmax(0,1fr)}}
+.opt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:start;padding:18px;border-radius:18px;border:0;background:var(--soft);cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s,background .25s}
+.opt:hover{transform:translateY(-3px);box-shadow:var(--sh)}
+.opt .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--hair)}
+.opt b{font:800 18px/1.4 var(--h)}
+.opt span{font-size:13.5px;color:var(--mfg);line-height:1.6}
+.opt em{font-style:normal;font:600 13px var(--lat);color:var(--fg);margin-top:auto}
+.opt[aria-pressed=true]{background:#111113;color:#f3f3f1;box-shadow:var(--sh-lg),inset 0 0 0 2px var(--y)}
+.opt[aria-pressed=true] span{color:#b9b9b3}.opt[aria-pressed=true] em{color:var(--y)}
+.opt[aria-pressed=true] .ic{background:var(--y);color:#111;box-shadow:none}
+.opt .tick{position:absolute;top:14px;inset-inline-end:14px;width:24px;height:24px;border-radius:50%;background:var(--y);color:#111;display:grid;place-items:center;transform:scale(0);transition:transform .3s var(--ease)}
+.opt[aria-pressed=true] .tick{transform:scale(1)}
+.opt .tick svg{width:15px;height:15px;stroke-width:3}
+
+.sub{margin-top:18px;display:grid;gap:14px}
+.sub[hidden]{display:none}
+.lbl{font-weight:500;font-size:14.5px;color:var(--mfg);margin:0 0 8px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:var(--soft);cursor:pointer;font-weight:500;transition:background .25s,box-shadow .25s,transform .2s}
+.chip:hover{box-shadow:inset 0 0 0 1px var(--hair)}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]{background:var(--y);color:#111;font-weight:700}
+.chip small{font:500 12px var(--lat);opacity:.75}
+
+/* calendar */
+.cal-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.cal-h b{font:800 20px var(--h)}
+.navb{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);cursor:pointer;transition:background .2s}
+.navb:hover{background:var(--soft2)}
+.navb[disabled]{opacity:.35;cursor:not-allowed}
+.dow,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.dow span{font-size:12.5px;color:var(--mfg);padding:4px 0}
+.day{position:relative;aspect-ratio:1;min-height:42px;border:0;border-radius:14px;background:transparent;cursor:pointer;font:600 15px var(--lat);transition:background .2s,transform .2s,color .2s}
+.day:hover:not([disabled]){background:var(--soft)}
+.day[disabled]{color:var(--mfg);opacity:.4;cursor:not-allowed}
+.day.today::after{content:"";position:absolute;bottom:7px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--r)}
+.day[aria-pressed=true]{background:#111113;color:#fff;box-shadow:inset 0 0 0 2px var(--y)}
+:root:not([data-theme=light]) .day[aria-pressed=true]{color:#fff}
+.day.closed{text-decoration:line-through}
+.calnote{font-size:13px;color:var(--mfg);margin:10px 0 0}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.time{min-height:46px;border:0;border-radius:12px;background:var(--soft);cursor:pointer;font:600 15px var(--lat);transition:background .2s,transform .2s}
+.time:hover:not([disabled]){box-shadow:inset 0 0 0 1px var(--hair)}
+.time[disabled]{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.time[aria-pressed=true]{background:var(--y);color:#111}
+.time.inrange{background:color-mix(in srgb,var(--y) 35%,var(--soft))}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}
+@media(max-width:720px){.split{grid-template-columns:minmax(0,1fr)}}
+.empty{display:grid;place-items:center;text-align:center;min-height:140px;border-radius:16px;background:var(--soft);color:var(--mfg);font-size:14.5px;padding:16px}
+
+/* details form */
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:560px){.fields{grid-template-columns:minmax(0,1fr)}}
+.full{grid-column:1/-1}
+label.f{display:block;font-weight:500;font-size:14.5px;margin-bottom:7px;color:var(--mfg)}
+label.f b{color:var(--r)}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--fg);background:var(--soft);border:1px solid transparent;border-radius:14px;padding:12px 14px;min-height:52px;transition:border-color .25s,box-shadow .25s,background .25s}
+textarea{min-height:90px;resize:vertical}
+input[type=tel],input[type=email]{direction:ltr;text-align:right;font-family:var(--lat)}
+input:focus,textarea:focus{outline:none;background:var(--card);border-color:var(--y);box-shadow:0 0 0 4px rgb(245 196 0/.22)}
+.field.bad input{border-color:var(--r);box-shadow:0 0 0 4px rgb(227 6 19/.14)}
+.err{display:block;color:var(--r);font-size:13.5px;margin-top:6px}
+.trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+
+/* summary */
+.sum{position:sticky;top:96px;background:#111113;color:#f3f3f1;padding:clamp(22px,2.6vw,30px);overflow:hidden}
+@media(max-width:960px){.sum{position:relative;top:0}}
+.sum::after{content:"";position:absolute;inset:-35% -25% auto auto;width:380px;height:380px;background:radial-gradient(circle,rgb(245 196 0/.22),transparent 65%);pointer-events:none;z-index:-1}
+.sum .k{font-size:14px;color:#9d9d97;display:flex;align-items:center;gap:8px}
+.sum .k i{width:8px;height:8px;border-radius:50%;background:var(--y);box-shadow:0 0 0 4px rgb(245 196 0/.2)}
+.sum dl{margin:16px 0;display:grid;gap:2px}
+.sum .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgb(255 255 255/.08)}
+.sum dt{color:#a9a9a3;font-size:14px}
+.sum dd{margin:0;font-weight:700;text-align:left}
+.sum dd.pending{color:#6f6f6a;font-weight:500}
+.price{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:6px}
+.price span{color:#a9a9a3;font-size:14px}
+.price b{font:600 clamp(34px,4vw,46px)/1.2 var(--lat);color:#fff;white-space:nowrap}
+.price b .q{font:700 clamp(22px,2.4vw,28px)/1.3 var(--h)}
+.price b small{font:500 16px var(--b);color:#a9a9a3;margin-inline-start:6px}
+.calc{font-size:13px;color:#9d9d97;margin:4px 0 18px;min-height:1.4em}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 28px;border-radius:999px;background:var(--y);color:#111;border:0;font:700 17px/1.5 var(--h);text-decoration:none;cursor:pointer;box-shadow:0 8px 24px -10px rgb(245 196 0/.7),inset 0 1px 0 rgb(255 255 255/.5);transition:box-shadow .3s var(--ease),background .3s,transform .2s,opacity .3s}
+.btn:hover{background:var(--y2)}
+.btn:active{transform:scale(.98)}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgb(0 0 0/.25);border-top-color:#111;display:none;animation:sp .8s linear infinite}
+.btn.busy .spin{display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.miss{font-size:13px;color:#a9a9a3;margin:10px 0 0;text-align:center}
+.disc{font-size:12.5px;color:#8a8a85;margin:16px 0 0;border-top:1px solid rgb(255 255 255/.08);padding-top:12px}
+.status{display:none;gap:10px;align-items:flex-start;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14.5px}
+.status.show{display:flex}
+.status.no{background:rgb(227 6 19/.16);color:#ffd2d4}
+
+/* success */
+.finish{display:none;text-align:center;padding:clamp(28px,4vw,52px)}
+.finish.show{display:block}
+.finish .ok{display:grid;place-items:center;width:78px;height:78px;margin:0 auto 16px;border-radius:50%;background:var(--y);color:#111}
+.finish .ok svg{width:38px;height:38px;stroke-width:2.5}
+.finish p{color:var(--mfg);max-width:52ch;margin-inline:auto}
+.finish .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.finish .btn.ghost{color:var(--fg)}
+.ticket{display:inline-grid;gap:4px;text-align:start;background:var(--soft);border-radius:16px;padding:14px 20px;margin:10px 0 0;font-size:15px}
+footer{font-size:14px;color:var(--mfg);text-align:center;padding:30px 18px 50px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="milestone" viewBox="0 0 200 120"><path d="M2 104 L74 92 L74 97 Z M198 104 L126 92 L126 97 Z" fill="currentColor"/><path d="M0 104 H200" stroke="currentColor" stroke-width="3"/><path d="M76 58 H124 L129 99 Q129 102 126 102 H74 Q71 102 71 99 Z" fill="#fff" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M110 58 H124 L129 99 Q129 102 126 102 H113 Z" fill="#e4e4e4"/><path d="M76 58 Q76 14 100 14 Q124 14 124 58 Z" fill="#e30613" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M86 30 Q92 20 102 18" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/><text x="100" y="49" text-anchor="middle" font-family="Poppins,Arial,sans-serif" font-weight="800" font-size="20" fill="#fff">N1</text><text x="97" y="86" text-anchor="middle" font-family="Arial Narrow,Arial,sans-serif" font-weight="700" font-size="15" fill="#555">001-24</text></symbol></svg>
+
+<nav aria-label="التنقّل الرئيسي"><div class="in">
+<a class="logo" href="index.html" aria-label="N1 Co-work Space، الصفحة الرئيسية"><svg viewBox="0 0 200 120" aria-hidden="true"><use href="#milestone"/></svg><span class="wm"><b>N</b>1 <b>Co</b>-work<small>SPACE</small></span></a>
+<div class="links"><a href="index.html">الشكل القانوني</a><a href="booking.html" aria-current="page">احجز</a><a href="contact.html">تواصل معنا</a></div>
+</div></nav>
+
+<header class="band hero"><div class="in">
+<div class="eyebrow"><i></i>الحجز في N1 Co-work Space · الأغواط</div>
+<h1 id="h1">مكتب، أو قاعة اجتماعات، أو جلسة مع خبير: اختر يومك وساعتك</h1>
+<p>ثلاث خطوات: ما تحتاجه، ثم اليوم والساعة، ثم معلوماتك. السعر التقديري يظهر لك مع كل اختيار.</p>
+</div></header>
+
+<main class="band wrap"><div class="in grid">
+<div class="flow" id="flow">
+
+<section class="card spot step" id="s1" aria-labelledby="s1-h">
+<div class="hd"><span class="num">1</span><div><h2 id="s1-h">ماذا تحتاج؟</h2><p>اختر نوع الحجز.</p></div></div>
+<div class="body">
+<div class="svc" role="group" aria-label="نوع الحجز">
+<button type="button" class="opt" data-svc="office" aria-pressed="false"><span class="tick"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="3" rx="1"/><path d="M5 14v6M19 14v6M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><b>مكتب</b><span>مكان هادئ للعمل في فضاء N1، بالساعة أو لنصف يوم.</span><em id="pr-office"></em></button>
+<button type="button" class="opt" data-svc="room" aria-pressed="false"><span class="tick"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><b>قاعة اجتماعات</b><span>لاجتماع مع زبون أو شريك أو فريقك، مع شاشة عرض.</span><em id="pr-room"></em></button>
+<button type="button" class="opt" data-svc="expert" aria-pressed="false"><span class="tick"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg></span><b>جلسة مع خبير</b><span>الخبير القانوني أو الخبير الجبائي. اختر موضوعك، ونرسل لك فاتورة حسبه.</span><em id="pr-expert"></em></button>
+</div>
+
+<div class="sub" id="sub-office" hidden>
+<div><span class="lbl" id="l-od">المدة</span><div class="chips" role="group" aria-labelledby="l-od" id="o-dur"></div></div>
+</div>
+<div class="sub" id="sub-room" hidden>
+<div><span class="lbl" id="l-rd">مدة الاجتماع</span><div class="chips" role="group" aria-labelledby="l-rd" id="r-dur"></div></div>
+<div><span class="lbl" id="l-rp">عدد الحاضرين</span><div class="chips" role="group" aria-labelledby="l-rp" id="r-ppl"></div></div>
+</div>
+<div class="sub" id="sub-expert" hidden>
+<div><span class="lbl" id="l-ex">الخبير</span><div class="chips" role="group" aria-labelledby="l-ex" id="e-who"></div></div>
+<div><span class="lbl" id="l-tp">موضوع الاستشارة</span><div class="chips" role="group" aria-labelledby="l-tp" id="e-topic"></div></div>
+</div>
+</div>
+</section>
+
+<section class="card spot step locked" id="s2" aria-labelledby="s2-h">
+<div class="hd"><span class="num">2</span><div><h2 id="s2-h">اختر اليوم والساعة</h2><p id="s2-p">نعمل من السبت إلى الخميس، من 8:00 إلى 18:00.</p></div></div>
+<div class="body split">
+<div>
+<div class="cal-h"><button type="button" class="navb" id="prev" aria-label="الشهر السابق"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button><b id="month" aria-live="polite"></b><button type="button" class="navb" id="next" aria-label="الشهر التالي"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button></div>
+<div class="dow" aria-hidden="true"><span>سبت</span><span>أحد</span><span>إثنين</span><span>ثلاثاء</span><span>أربعاء</span><span>خميس</span><span>جمعة</span></div>
+<div class="days" id="days" role="group" aria-label="أيام الشهر"></div>
+<p class="calnote">الجمعة مغلق. يمكن الحجز حتى 60 يوماً مقدّماً.</p>
+</div>
+<div><span class="lbl" id="l-t">ساعة البداية</span><div id="times-w"><div class="empty">اختر يوماً من التقويم لتظهر الساعات المتاحة.</div></div></div>
+</div>
+</section>
+
+<section class="card spot step locked" id="s3" aria-labelledby="s3-h">
+<div class="hd"><span class="num">3</span><div><h2 id="s3-h">معلوماتك</h2><p>لنؤكد معك الحجز بالهاتف.</p></div></div>
+<div class="body">
+<form id="bf" novalidate>
+<div class="fields">
+<div class="field"><label class="f" for="name">الاسم الكامل <b aria-hidden="true">*</b></label><input id="name" autocomplete="name" required aria-describedby="name-e"><span class="err" id="name-e" aria-live="polite"></span></div>
+<div class="field"><label class="f" for="phone">رقم الهاتف <b aria-hidden="true">*</b></label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xx xx xx" required aria-describedby="phone-e"><span class="err" id="phone-e" aria-live="polite"></span></div>
+<div class="field full"><label class="f" for="email">البريد الإلكتروني (اختياري)</label><input id="email" type="email" autocomplete="email" placeholder="name@example.com" aria-describedby="email-e"><span class="err" id="email-e" aria-live="polite"></span></div>
+<div class="field full"><label class="f" for="note">ملاحظة (اختياري)</label><textarea id="note" placeholder="مثال: أحتاج شاشة عرض، أو: سأحضر مع شريكي."></textarea></div>
+<label class="trap" aria-hidden="true">لا تملأ هذا الحقل<input type="checkbox" id="botcheck" tabindex="-1" autocomplete="off"></label>
+</div>
+</form>
+</div>
+</section>
+
+<section class="card finish" id="done" aria-live="polite">
+<div class="ok"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+<h2>وصلنا طلب الحجز</h2>
+<div class="ticket" id="ticket"></div>
+<p style="margin-top:14px">سنتصل بك خلال ساعات العمل لتأكيد التوفر والسعر النهائي. الحجز لا يُعدّ مؤكَّداً قبل اتصالنا.</p>
+<div class="acts"><button type="button" class="btn" id="ics">أضف الموعد إلى تقويمك</button><a class="btn ghost" href="booking.html">حجز آخر</a><a class="btn ghost" href="index.html">أداة الشكل القانوني</a></div>
+</section>
+</div>
+
+<aside class="card sum" id="sum" aria-labelledby="sum-h">
+<div class="k"><i></i><span id="sum-h">ملخّص حجزك</span></div>
+<dl>
+<div class="row"><dt>الخدمة</dt><dd id="d-svc" class="pending">لم تُختر بعد</dd></div>
+<div class="row"><dt>التفاصيل</dt><dd id="d-opt" class="pending">—</dd></div>
+<div class="row"><dt>اليوم</dt><dd id="d-day" class="pending">—</dd></div>
+<div class="row"><dt>الساعة</dt><dd id="d-time" class="pending">—</dd></div>
+</dl>
+<div class="price"><span id="p-lbl">السعر التقديري</span><b><span id="price">0</span><small id="p-cur">دج</small></b></div>
+<div class="calc" id="calc"></div>
+<button type="button" class="btn wide" id="book" disabled><span class="spin" aria-hidden="true"></span><span id="book-t">أرسل طلب الحجز</span></button>
+<p class="miss" id="miss">اختر نوع الحجز للبدء.</p>
+<div class="status" id="status" role="status"></div>
+<p class="disc">الأسعار «ابتداءً من»، والسعر النهائي يؤكَّد عند اتصالنا بك. جلسات الخبراء تُسعَّر حسب الموضوع وتصلك فاتورتها قبل الجلسة.</p>
+</aside>
+</div></main>
+
+<footer>N1 Co-work Space · الأغواط · <a href="index.html">أداة الشكل القانوني</a> · <a href="contact.html">تواصل معنا</a></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.28/dist/lenis.min.js"></script>
+<script>
+{
+/* ===== الإعدادات: الأسعار وساعات العمل. عدّلها هنا ===== */
+const ACCESS_KEY='YOUR-WEB3FORMS-ACCESS-KEY'; // نفس مفتاح Web3Forms في contact.html
+const CFG={
+ open:8, close:18,            // ساعات العمل
+ closedDays:[5],              // 5 = الجمعة (0 الأحد … 6 السبت)
+ maxDays:60,                  // أقصى مدة للحجز المسبق
+ office:{hour:2000},                 // دج للساعة، ابتداءً من
+ room:{block:3000, blockH:1.5},       // دج لكل ساعة ونصف، ابتداءً من
+ expert:{legal:{n:'الخبير القانوني'},tax:{n:'الخبير الجبائي والمحاسبي'}}, // السعر حسب الموضوع: فاتورة بعد المراجعة
+};
+const TOPICS=['اختيار الشكل القانوني','القانون الأساسي والموثّق','السجل التجاري والتوطين','الضرائب والتصريحات','وسم المؤسسة الناشئة','عقود وشركاء','أخرى'];
+
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const pad=n=>String(n).padStart(2,'0');
+const MONTHS=['جانفي','فيفري','مارس','أفريل','ماي','جوان','جويلية','أوت','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const DAYS=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const G=window.gsap,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,anim=G&&!reduce;
+
+const S={svc:null,oDur:'h1',rDur:1,ppl:'2-4',who:'legal',topic:TOPICS[0],date:null,time:null};
+const SVC={office:'مكتب',room:'قاعة اجتماعات',expert:'جلسة مع خبير'};
+const O_DUR=[['h1','ساعة',1],['h2','ساعتان',2],['h3','3 ساعات',3],['h4','نصف يوم (4 ساعات)',4]];
+const R_DUR=[[1,'ساعة ونصف'],[2,'3 ساعات'],[3,'4 ساعات ونصف']];
+const hm=x=>`${pad(Math.floor(x))}:${x%1?'30':'00'}`;
+
+/* أسعار البطاقات */
+$('pr-office').textContent=`ابتداءً من ${fmt(CFG.office.hour)} دج / ساعة`;
+$('pr-room').textContent=`ابتداءً من ${fmt(CFG.room.block)} دج / ساعة ونصف`;
+$('pr-expert').textContent='السعر حسب الموضوع، بفاتورة';
+
+/* أزرار الاختيار */
+function chips(el,items,cur,set){
+ el.innerHTML=items.map(([v,t,extra])=>`<button type="button" class="chip" data-v="${v}" aria-pressed="${v==cur}">${t}${extra?` <small>${extra}</small>`:''}</button>`).join('');
+ el.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;el.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));set(b.dataset.v);pop(b);update()};
+}
+chips($('o-dur'),O_DUR.map(([v,t,h])=>[v,t,fmt(CFG.office.hour*h)+' دج']),S.oDur,v=>{S.oDur=v;S.time=null;renderTimes()});
+chips($('r-dur'),R_DUR.map(([b,t])=>[b,t,fmt(CFG.room.block*b)+' دج']),S.rDur,v=>{S.rDur=+v;S.time=null;renderTimes()});
+chips($('r-ppl'),[['2-4','2 إلى 4'],['5-8','5 إلى 8'],['9-12','9 إلى 12']],S.ppl,v=>S.ppl=v);
+chips($('e-who'),Object.entries(CFG.expert).map(([k,e])=>[k,e.n]),S.who,v=>S.who=v);
+chips($('e-topic'),TOPICS.map(t=>[t,t]),S.topic,v=>S.topic=v);
+
+document.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pickSvc(b.dataset.svc,true)));
+function pickSvc(v,scroll){
+ S.svc=v;S.time=null;
+ document.querySelectorAll('.opt').forEach(o=>o.setAttribute('aria-pressed',o.dataset.svc===v));
+ ['office','room','expert'].forEach(k=>{const el=$('sub-'+k);const show=k===v;if(show&&el.hidden){el.hidden=false;if(anim)G.from(el.children,{y:14,autoAlpha:0,duration:.5,stagger:.06,ease:'expo.out'})}else if(!show)el.hidden=true});
+ $('s1').classList.add('done');unlock('s2');renderTimes();update();
+ if(scroll&&!S.date)setTimeout(()=>go('s2'),350);
+}
+
+/* التقويم */
+const today=new Date();today.setHours(0,0,0,0);
+const last=new Date(today);last.setDate(last.getDate()+CFG.maxDays);
+let view=new Date(today.getFullYear(),today.getMonth(),1);
+function renderCal(dir){
+ $('month').textContent=`${MONTHS[view.getMonth()]} ${view.getFullYear()}`;
+ const first=new Date(view),off=(first.getDay()+1)%7,n=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+ let h='';for(let i=0;i<off;i++)h+='<span></span>';
+ for(let d=1;d<=n;d++){const dt=new Date(view.getFullYear(),view.getMonth(),d),closed=CFG.closedDays.includes(dt.getDay()),dis=dt<today||dt>last||closed||(+dt===+today&&new Date().getHours()>=CFG.close-1);
+  const sel=S.date&&+dt===+S.date;
+  h+=`<button type="button" class="day${+dt===+today?' today':''}${closed?' closed':''}" data-d="${dt.getTime()}" aria-pressed="${sel}" ${dis?'disabled':''} aria-label="${DAYS[dt.getDay()]} ${d} ${MONTHS[dt.getMonth()]}${closed?'، مغلق':''}">${d}</button>`}
+ $('days').innerHTML=h;
+ $('prev').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
+ $('next').disabled=new Date(view.getFullYear(),view.getMonth()+1,1)>last;
+ if(anim&&dir)G.from('#days .day',{x:dir*24,autoAlpha:0,duration:.45,stagger:.008,ease:'expo.out'});
+}
+$('prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);renderCal(-1)};
+$('next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);renderCal(1)};
+$('days').onclick=e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;S.date=new Date(+b.dataset.d);S.time=null;
+ $('days').querySelectorAll('.day').forEach(x=>x.setAttribute('aria-pressed',x===b));pop(b);renderTimes(true);update()};
+
+/* الساعات */
+function dur(){return S.svc==='office'?O_DUR.find(o=>o[0]===S.oDur)[2]:S.svc==='room'?S.rDur*CFG.room.blockH:1}
+function renderTimes(animate){
+ const w=$('times-w');
+ if(!S.date||!S.svc){w.innerHTML='<div class="empty">اختر يوماً من التقويم لتظهر الساعات المتاحة.</div>';return}
+ const d=Math.min(dur(),CFG.close-CFG.open),now=new Date(),isToday=+S.date===+today;
+ let h='<div class="times" role="group" aria-labelledby="l-t">';
+ for(let t=CFG.open;t+d<=CFG.close;t++){const past=isToday&&t<=now.getHours();
+  h+=`<button type="button" class="time" data-t="${t}" aria-pressed="${S.time===t}" ${past?'disabled':''}>${pad(t)}:00</button>`}
+ h+='</div>';
+ w.innerHTML=h;markRange();
+ if(anim&&animate)G.from('#times-w .time',{y:10,autoAlpha:0,duration:.4,stagger:.025,ease:'expo.out'});
+}
+function markRange(){const d=dur();$('times-w').querySelectorAll('.time').forEach(b=>{const t=+b.dataset.t;b.classList.toggle('inrange',S.time!=null&&t>S.time&&t<S.time+d)})}
+$('times-w').onclick=e=>{const b=e.target.closest('.time');if(!b||b.disabled)return;S.time=+b.dataset.t;
+ $('times-w').querySelectorAll('.time').forEach(x=>x.setAttribute('aria-pressed',x===b));markRange();pop(b);update();
+ $('s2').classList.add('done');const was=$('s3').classList.contains('locked');unlock('s3');if(was)setTimeout(()=>go('s3',()=>$('name').focus({preventScroll:true})),350)};
+
+/* الحساب والملخّص */
+function price(){
+ if(!S.svc)return{p:0,c:''};
+ if(S.svc==='office'){const h=O_DUR.find(o=>o[0]===S.oDur)[2];return{p:CFG.office.hour*h,c:`${fmt(CFG.office.hour)} دج × ${h} ${h===1?'ساعة':h===2?'ساعتان':'ساعات'}`}}
+ if(S.svc==='room')return{p:CFG.room.block*S.rDur,c:`${fmt(CFG.room.block)} دج لكل ساعة ونصف × ${S.rDur}`};
+ return{p:null,c:'يحدَّد حسب الموضوع: نراجع طلبك ثم تصلك فاتورة قبل الجلسة.'};
+}
+function detail(){
+ if(S.svc==='office')return O_DUR.find(o=>o[0]===S.oDur)[1];
+ if(S.svc==='room')return `${R_DUR.find(r=>r[0]==S.rDur)[1]}، ${S.ppl} أشخاص`;
+ if(S.svc==='expert')return `${CFG.expert[S.who].n}: ${S.topic}`;
+ return '—';
+}
+const dayTxt=()=>S.date?`${DAYS[S.date.getDay()]} ${S.date.getDate()} ${MONTHS[S.date.getMonth()]} ${S.date.getFullYear()}`:'—';
+const timeTxt=()=>S.time==null?'—':`${hm(S.time)} – ${hm(S.time+dur())}`;
+let shown={v:0};
+function setDD(id,t){const e=$(id);if(e.textContent!==t){e.textContent=t;e.classList.toggle('pending',t==='—'||t==='لم تُختر بعد');if(anim)G.fromTo(e,{autoAlpha:0,x:-8},{autoAlpha:1,x:0,duration:.35})}}
+function update(){
+ setDD('d-svc',S.svc?SVC[S.svc]:'لم تُختر بعد');setDD('d-opt',S.svc?detail():'—');setDD('d-day',dayTxt());setDD('d-time',timeTxt());
+ const {p,c}=price();$('calc').textContent=c;
+ $('p-lbl').textContent=p==null?'السعر':'ابتداءً من';$('p-cur').hidden=p==null;
+ if(anim)G.killTweensOf(shown);
+ if(p==null){$('price').textContent='حسب الموضوع';$('price').classList.add('q')}
+ else{$('price').classList.remove('q');if(anim&&shown.v!==p)G.to(shown,{v:p,duration:.6,ease:'power3.out',onUpdate:()=>$('price').textContent=fmt(shown.v)});else{shown.v=p;$('price').textContent=fmt(p)}}
+ const miss=!S.svc?'اختر نوع الحجز للبدء.':!S.date?'اختر اليوم من التقويم.':S.time==null?'اختر ساعة البداية.':'';
+ $('miss').textContent=miss||'اكتب اسمك ورقم هاتفك ثم أرسل.';$('book').disabled=!!miss;
+ try{sessionStorage.setItem('n1-booking',JSON.stringify({...S,date:S.date&&S.date.getTime()}))}catch(e){}
+}
+
+/* حركة */
+function pop(el){if(anim)G.fromTo(el,{scale:.92},{scale:1,duration:.45,ease:'back.out(3)'})}
+function unlock(id){const s=$(id);if(!s.classList.contains('locked'))return;s.classList.remove('locked');if(anim)G.fromTo(s,{y:16},{y:0,duration:.6,ease:'expo.out'})}
+let lenis=null;
+if(window.Lenis&&!reduce){lenis=new Lenis({autoRaf:!G,lerp:.09});if(G){G.ticker.add(t=>lenis.raf(t*1000));G.ticker.lagSmoothing(0)}}
+function go(id,after){const el=$(id),y=el.getBoundingClientRect().top;if(y>80&&y<innerHeight*.45){after&&after();return}
+ if(lenis)lenis.scrollTo(el,{offset:-96,duration:1.1,onComplete:after});else{el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});after&&setTimeout(after,500)}}
+
+/* التحقق والإرسال */
+const phoneOk=v=>/^(?:\+?213|0)(?:[5-7]\d{8}|[2-4]\d{7})$/.test(v.replace(/[\s.-]/g,''));
+const rules={name:v=>v.trim().length>=3||'اكتب اسمك الكامل.',phone:v=>phoneOk(v)||'رقم الهاتف غير صحيح. اكتب رقماً جزائرياً يبدأ بـ 05 أو 06 أو 07.',email:v=>!v.trim()||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())||'البريد الإلكتروني غير صحيح.'};
+function check(id){const el=$(id),r=rules[id](el.value),bad=r!==true;el.closest('.field').classList.toggle('bad',bad);el.setAttribute('aria-invalid',bad);$(id+'-e').textContent=bad?r:'';return !bad}
+Object.keys(rules).forEach(id=>{$(id).addEventListener('blur',()=>{if($(id).value)check(id)});$(id).addEventListener('input',()=>{if($(id).closest('.field').classList.contains('bad'))check(id)})});
+const status=(t)=>{const e=$('status');e.className='status show no';e.textContent=t};
+
+$('book').onclick=async()=>{
+ if(!Object.keys(rules).map(check).every(Boolean)){go('s3',()=>{const f=document.querySelector('.field.bad input');f&&f.focus()});return}
+ if($('botcheck').checked)return;
+ const {p}=price();
+ const data={access_key:ACCESS_KEY,subject:`حجز جديد: ${SVC[S.svc]} · ${dayTxt()} ${timeTxt()}`,from_name:'N1 Co-work Space · صفحة الحجز',
+  'الخدمة':SVC[S.svc],'التفاصيل':detail(),'اليوم':dayTxt(),'الساعة':timeTxt(),'السعر':p==null?'حسب الموضوع (فاتورة بعد مراجعة الطلب)':'ابتداءً من '+fmt(p)+' دج',
+  'الاسم':$('name').value.trim(),'الهاتف':$('phone').value.trim(),'البريد الإلكتروني':$('email').value.trim()||'—','ملاحظة':$('note').value.trim()||'—'};
+ if($('email').value.trim())data.replyto=$('email').value.trim();
+ if(ACCESS_KEY.startsWith('YOUR-')){status('الحجز غير مفعّل بعد: صاحب الموقع لم يضف مفتاح البريد. اتصل بنا مباشرة في انتظار ذلك.');return}
+ const b=$('book');b.disabled=true;b.classList.add('busy');$('book-t').textContent='جارٍ الإرسال…';
+ try{const res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+  const j=await res.json().catch(()=>({}));if(!(res.ok&&j.success))throw 0;
+  showDone(data);
+ }catch(e){status('لم يُرسَل الطلب. تحقّق من اتصالك بالإنترنت ثم أعد المحاولة؛ اختياراتك محفوظة.');b.disabled=false}
+ finally{b.classList.remove('busy');$('book-t').textContent='أرسل طلب الحجز'}
+};
+function showDone(d){
+ $('ticket').innerHTML=`<b>${d['الخدمة']} · ${d['التفاصيل']}</b><span>${d['اليوم']} · ${d['الساعة']}</span><span>السعر: ${d['السعر']}</span>`;
+ ['s1','s2','s3'].forEach(id=>$(id).style.display='none');$('sum').style.display='none';$('done').classList.add('show');
+ document.querySelector('.grid').style.gridTemplateColumns='minmax(0,1fr)';
+ if(anim)G.from('#done > *',{y:20,autoAlpha:0,duration:.7,stagger:.08,ease:'expo.out'});
+ go('done');try{sessionStorage.removeItem('n1-booking')}catch(e){}
+}
+/* ملف تقويم .ics */
+$('ics').onclick=()=>{
+ const d=S.date,st=S.time,du=dur();
+ const utc=h=>{const x=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),Math.floor(h)-1,Math.round(h%1*60)));return x.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'};
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//N1 Co-work Space//Booking//AR','BEGIN:VEVENT',`UID:${Date.now()}@n1-cowork`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').slice(0,15)}Z`,
+  `DTSTART:${utc(st)}`,`DTEND:${utc(st+du)}`,`SUMMARY:N1 Co-work Space · ${SVC[S.svc]}`,`DESCRIPTION:${detail()} (في انتظار التأكيد بالهاتف)`,'LOCATION:N1 Co-work Space\\, Laghouat','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='n1-booking.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+
+/* فتح الصفحة باختيار مسبق: booking.html?s=expert&who=legal&topic=… */
+const q=new URLSearchParams(location.search);
+renderCal();
+let saved=null;try{saved=JSON.parse(sessionStorage.getItem('n1-booking'))}catch(e){}
+if(q.get('s')&&SVC[q.get('s')]){
+ if(q.get('who')&&CFG.expert[q.get('who')])S.who=q.get('who');
+ if(q.get('topic')&&TOPICS.includes(q.get('topic')))S.topic=q.get('topic');
+ chips($('e-who'),Object.entries(CFG.expert).map(([k,e])=>[k,e.n]),S.who,v=>S.who=v);
+ chips($('e-topic'),TOPICS.map(t=>[t,t]),S.topic,v=>S.topic=v);
+ pickSvc(q.get('s'),false);
+}else if(saved&&saved.svc){Object.assign(S,saved,{date:saved.date?new Date(saved.date):null});if(!O_DUR.some(o=>o[0]===S.oDur))S.oDur='h1';if(!R_DUR.some(r=>r[0]==S.rDur))S.rDur=1;
+ [['o-dur',S.oDur],['r-dur',S.rDur],['r-ppl',S.ppl],['e-who',S.who],['e-topic',S.topic]].forEach(([id,v])=>$(id).querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v==v)));
+ const t=S.time;pickSvc(S.svc,false);
+ if(S.date&&S.date>=today){view=new Date(S.date.getFullYear(),S.date.getMonth(),1);renderCal();S.time=t;renderTimes();if(t!=null){$('s2').classList.add('done');unlock('s3')}}else S.date=null;
+}
+update();
+
+/* دخول الصفحة */
+if(anim){G.from('.hero .eyebrow, .hero h1, .hero p',{y:18,autoAlpha:0,duration:.9,stagger:.08,ease:'expo.out'});G.from('.flow > .step, .sum',{y:40,autoAlpha:0,duration:1,stagger:.1,ease:'expo.out',delay:.2})}
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.spot');if(!c)return;const b=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-b.left)+'px');c.style.setProperty('--my',(e.clientY-b.top)+'px')},{passive:true});
+const hero=document.querySelector('.hero');hero.addEventListener('pointermove',e=>{const b=hero.getBoundingClientRect();hero.style.setProperty('--gx',((e.clientX-b.left)/b.width*100).toFixed(1)+'%');hero.style.setProperty('--gy',((e.clientY-b.top)/b.height*100).toFixed(1)+'%')},{passive:true});
+}
+</script>
+</body>
+</html>
