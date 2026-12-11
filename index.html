@@ -63,11 +63,12 @@ nav .btn{min-height:44px;padding:8px 20px;font-size:15px}
 @media(max-width:800px){nav .links{order:3;width:100%}nav .btn{display:none}}
 
 /* hero */
-.hero{position:relative;color:#fff;min-height:calc(100svh - 64px);display:flex;align-items:center;isolation:isolate}
+.hero{position:relative;color:#fff;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to left,rgb(7 7 12/.86) 0%,rgb(7 7 12/.62) 34%,rgb(7 7 12/0) 62%)}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:90px;z-index:-1;pointer-events:none;background:linear-gradient(rgb(7 7 12/0),rgb(7 7 12/.55))}
 @media(max-width:920px){.hero::before{background:linear-gradient(rgb(7 7 12/.72),rgb(7 7 12/.5) 70%,rgb(7 7 12/.2))}}
-.hero .in{width:100%}.hero .in>div{max-width:640px}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(28px,5vw,72px);align-items:center}
+@media(max-width:920px){.hero .in{grid-template-columns:minmax(0,1fr)}}
 .hero .eyebrow{color:#d6d3cc}
 .hero h1 .w{display:inline-block;padding-block:.06em}
 .hero h1{text-shadow:0 2px 24px rgb(0 0 0/.45)}
@@ -196,7 +197,7 @@ input:focus,select:focus,textarea:focus{outline:none;background:var(--card);bord
 .tl .dot{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:var(--sh),inset 0 0 0 2px var(--y);font:600 15px var(--lat)}
 .tl .card{padding:18px 20px}
 
-.final{position:relative;color:#fff;overflow:hidden;isolation:isolate;text-align:center;min-height:92svh;display:flex;align-items:flex-end}.final .in{width:100%}
+.final{position:relative;color:#fff;overflow:hidden;isolation:isolate;text-align:center}
 .final::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgb(7 7 12/.35),rgb(7 7 12/0) 30%,rgb(7 7 12/.45) 50%,rgb(7 7 12/.9))}.final h2{text-shadow:0 2px 20px rgb(0 0 0/.6)}
 .final h2{margin-inline:auto}
 .final p{color:#c9c9c3;max-width:56ch;margin:0 auto 28px}
@@ -564,8 +565,7 @@ function paint(){if(!VW)return;frame();const{cx,hy,F}=V,s=WD.TH*S.h+WD.T*S.p+S.i
  /* الأجسام: من الأبعد إلى الأقرب */
  const O=[];
  for(let n=Math.max(0,Math.floor((s-WD.FIRST)/WD.SP));;n++){const z=WD.FIRST+n*WD.SP-s;if(z>230)break;if(z>1)O.push([z,0,405+n])}
- for(let n=Math.floor(s/5);;n++){const z=n*5-s;if(z>160)break;if(z>1){O.push([z,1,HW+.9]);if(n%2)O.push([z,1,-HW-.9])}}
- O.push([WD.M-s,2],[WD.M-s,3],[WD.M-12-s,4]);
+  O.push([WD.M-s,2],[WD.M-s,3],[WD.M-12-s,4]);
  const cz=190-((now*24)%190);O.push([cz,5]);
  O.sort((a,b)=>b[0]-a[0]);
  for(const o of O){const z=o[0];if(z<.95)continue;c.globalAlpha=1;
