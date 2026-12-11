@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختر شكل مؤسستك</title>
+<meta name="claude:search" content="An Arabic advisory tool that recommends the best Algerian legal form for a new business: auto-entrepreneur, sole trader, EURL, SARL, SPA or SPAS. The visitor answers short questions and enters turnover, expenses and capital, then sees a live recommendation, a numbered exhibit comparing annual taxes per form, and creation costs including notary, commercial register and domiciliation. Styled like a management-consulting report: deep navy, electric blue, serif action titles and sourced exhibits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#061420);--soft:light-dark(#f2f4f7,#0c1f2e);--ink:light-dark(#051c2c,#e9eef3);--mute:light-dark(#5a6b78,#9fb0bf);--rule:light-dark(#d5dbe1,#203547);
+--navy:#051c2c;--blue:light-dark(#2251ff,#5b7cff);--b2:light-dark(#00a9f4,#2fc0ff);--b3:light-dark(#9db1ff,#3a5bd9);--b4:light-dark(#d3dcff,#27407a);--grey:light-dark(#dfe4e9,#22384a);
+--serif:"Noto Naskh Arabic","Amiri",Georgia,serif;--sans:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,.serif{font-family:var(--serif);font-weight:700}
+h1{font-size:clamp(34px,4.8vw,52px);line-height:1.15;margin:0 0 14px}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.25;margin:0 0 10px;max-width:30ch}
+h3{font-size:18px;margin:0 0 8px;font-weight:700}
+p{margin:0 0 12px}
+a{color:inherit}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .in{display:flex;align-items:center;gap:20px;padding-block:12px;flex-wrap:wrap}
+nav b{font-size:17px;font-weight:700;margin-inline-end:auto}
+nav b span{color:var(--blue)}
+nav .scroll{display:flex;gap:18px;white-space:nowrap}
+nav .scroll a{text-decoration:none;color:var(--mute);font-size:15px;padding:10px 0}
+nav .scroll a:hover{color:var(--ink)}
+@media(max-width:700px){nav{position:static}nav .scroll{width:100%;order:3}nav>.in>.btn{display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;background:var(--blue);color:#fff;border:0;border-radius:0;font:500 16px var(--sans);text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+:focus-visible{outline:3px solid var(--b2);outline-offset:2px}
+
+/* hero */
+.hero{background:var(--navy);color:#fff}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:920px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:18px;font-weight:300;color:#c4d0db;max-width:56ch;margin-bottom:28px}
+.rec{border-top:1px solid #2a4458;padding-top:22px}
+.rec .k{font-size:15px;color:#8fa3b5}
+.rec .form{font-family:var(--serif);font-size:clamp(44px,6.4vw,72px);line-height:1.1;margin:4px 0 2px}
+.rec .sub{color:#c4d0db;margin-bottom:18px}
+.rec ul{list-style:none;padding:0;margin:0 0 18px}
+.rec li{position:relative;padding-inline-start:22px;margin-bottom:8px;color:#e5ecf2}
+.rec li::before{content:"";position:absolute;inset-inline-start:0;top:.72em;width:10px;height:2px;background:var(--b2)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0 18px}
+.figs div{border-top:3px solid var(--b2);padding-top:10px}
+.figs b{display:block;font-family:var(--serif);font-size:clamp(22px,2.8vw,32px);line-height:1.2;color:#fff;white-space:nowrap}
+.figs span{font-size:13px;color:#8fa3b5}
+@media(max-width:460px){.figs{grid-template-columns:minmax(0,1fr)}}
+.alt{font-size:15px;color:#c4d0db;border-inline-start:3px solid #2a4458;padding-inline-start:12px}
+.alt b{color:#fff}
+.warn{background:#0d2d45;border-inline-start:3px solid var(--b2);padding:10px 14px;margin-bottom:16px;color:#e5ecf2;font-size:15px}
+
+form{background:var(--bg);color:var(--ink);padding:clamp(18px,2.6vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 18px}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+form h3{grid-column:1/-1;margin:0;font-family:var(--serif);font-size:22px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:500;font-size:15px;margin-bottom:6px}
+small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:0;border-bottom:1px solid var(--mute);border-radius:0;padding:10px 2px;min-height:44px}
+select{background:var(--soft);padding-inline:10px;border-bottom-color:var(--rule)}
+textarea{min-height:70px;resize:vertical;background:var(--soft);padding:10px}
+input[type=number]{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+input:focus,select:focus,textarea:focus{border-bottom:2px solid var(--blue);outline:none}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--rule)}
+.seg label{margin:0;font-weight:400;font-size:15px;flex:1 1 auto}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 12px;cursor:pointer;height:100%}
+.seg label+label span{border-inline-start:1px solid var(--rule)}
+.seg input:checked+span{background:var(--navy);color:#fff}
+:root[data-theme=dark] .seg input:checked+span{background:var(--blue)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .seg input:checked+span{background:var(--blue)}}
+.seg input:focus-visible+span{outline:3px solid var(--b2);outline-offset:-3px}
+.note{font-size:13px;color:var(--mute)}
+
+/* exhibits */
+.exh{margin-top:28px}
+.exh .lab{font-size:14px;color:var(--mute);border-top:2px solid var(--ink);padding-top:10px;margin-bottom:4px}
+.exh .cap{font-size:17px;font-weight:500;margin-bottom:18px}
+.src{font-size:13px;color:var(--mute);border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:14px 10px;text-align:start;border-bottom:1px solid var(--rule);vertical-align:middle}
+thead th{font-size:13px;color:var(--mute);font-weight:500;vertical-align:bottom}
+td.n,th.n{text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+td small{margin-top:2px}
+tr.best td{background:light-dark(#eef2ff,#0e2544)}
+tr.best td:first-child b{color:var(--blue)}
+tr.no td{color:var(--mute)}
+.pill{display:inline-block;font-size:12px;background:var(--blue);color:#fff;padding:1px 8px;margin-inline-start:8px;vertical-align:2px}
+td.barc{width:34%;min-width:180px}
+.stk{display:flex;height:18px;background:var(--soft)}
+.stk i{display:block;height:100%}
+.tot{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-top:4px}
+.tot b{font-variant-numeric:tabular-nums}
+.c1{background:var(--ink)}
+.c2{background:var(--blue)}.c3{background:var(--b2)}.c4{background:var(--b3)}
+.keys{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-bottom:10px}
+.keys span::before{content:"";display:inline-block;width:10px;height:10px;margin-inline-end:6px;vertical-align:-1px;background:var(--c)}
+
+.soft{background:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.lease{display:grid;gap:18px}
+.lrow .t{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px}
+.lrow .t b{font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);white-space:nowrap}
+.lrow .stk{height:34px}
+.lrow small{margin-top:6px}
+.big{font-family:var(--serif);font-size:clamp(40px,5.6vw,64px);line-height:1.1;color:var(--blue);white-space:nowrap}
+
+ol.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:2px solid var(--ink)}
+ol.steps li{padding:18px 18px 18px 0;border-inline-end:1px solid var(--rule)}
+ol.steps li:last-child{border-inline-end:0}
+ol.steps li b{display:block;font-family:var(--serif);font-size:30px;color:var(--blue);line-height:1.2}
+@media(max-width:700px){ol.steps li{border-inline-end:0;border-bottom:1px solid var(--rule)}}
+
+footer{background:var(--navy);color:#c4d0db}
+footer h2{color:#fff}
+footer .src{color:#8fa3b5;border-color:#2a4458}
+footer ol{padding-inline-start:20px;margin:0;font-size:14px}
+footer li{margin-bottom:6px}
+footer .btn.ghost{color:#fff;border-color:#2a4458}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td.n{text-align:start}td.barc{width:auto;min-width:0}}
+@media(prefers-reduced-motion:no-preference){.stk i{transition:width .35s ease}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="in"><b>Coworking Space <span>N1</span> · الأغواط</b>
+<div class="scroll"><a href="#top">التوصية</a><a href="#tax">الضرائب</a><a href="#cost">التأسيس</a><a href="#steps">الخطوات</a></div>
+<a class="btn" href="#cost">التوطين بـ 8,000 دج شهرياً</a></div></nav>
+
+<section class="band hero" id="top">
+<div class="in grid">
+<div>
+<h1>أي شكل قانوني يناسب مشروعك في الجزائر؟</h1>
+<p class="lead">أجب عن أسئلة قصيرة وأدخل أرقامك التقديرية. نقارن لك الأشكال القانونية الستة بالضرائب وتكلفة التأسيس، وفق قانون المالية 2026.</p>
+<div class="rec" id="res" aria-live="polite"></div>
+</div>
+<form id="f" autocomplete="off">
+<h3>مشروعك</h3>
+<div class="full"><label for="desc">صِف مشروعك في جملة</label><textarea id="desc"></textarea><small>الأرقام المعبّأة مثال، غيّرها بأرقام مشروعك.</small></div>
+<div class="full"><label for="act">طبيعة النشاط</label><select id="act">
+<option value="services">خدمات</option><option value="digital">رقمي / عمل حر عن بُعد</option><option value="goods">تجارة (بيع سلع)</option><option value="production">إنتاج أو صناعة</option><option value="import">استيراد (مصغّر أو تجاري)</option><option value="craft">حِرفة أو صناعة تقليدية</option><option value="regulated">مهنة حرة منظّمة (طبيب، محامٍ، مهندس معتمد...)</option></select></div>
+<div><label for="partners">عدد الشركاء، بمن فيهم أنت</label><input id="partners" type="number" min="1" max="500" step="1" inputmode="numeric"></div>
+<div><label for="label">وسم «مؤسسة ناشئة»</label><select id="label"><option value="no">ليس لدي</option><option value="yes">لدي الوسم</option></select></div>
+<div><label for="ca">رقم الأعمال السنوي (دج)</label><input id="ca" type="number" min="0" step="10000" inputmode="numeric"><small id="ca-t"></small></div>
+<div><label for="exp">المصاريف السنوية دون الضرائب (دج)</label><input id="exp" type="number" min="0" step="10000" inputmode="numeric"><small>الكراء، السلع، الرواتب، التنقل</small></div>
+<div><label for="cap">رأس المال (دج)</label><input id="cap" type="number" min="0" step="10000" inputmode="numeric"><small id="cap-t"></small></div>
+<div><label for="rent">كراء محل عادي في منطقتك (دج / شهر)</label><input id="rent" type="number" min="0" step="1000" inputmode="numeric"></div>
+<div><label for="emp">عدد العمّال</label><input id="emp" type="number" min="0" step="1" inputmode="numeric"></div>
+<div><label for="sal">متوسط الأجر الشهري (دج)</label><input id="sal" type="number" min="0" step="1000" inputmode="numeric"></div>
+<div class="full"><label>حجم الاستثمار والمخاطرة</label><div class="seg">
+<label><input type="radio" name="risk" value="small"><span>صغير</span></label>
+<label><input type="radio" name="risk" value="mid"><span>متوسط</span></label>
+<label><input type="radio" name="risk" value="big"><span>كبير، بقروض أو ديون</span></label></div></div>
+<div class="full"><label>زبائنك الأساسيون</label><div class="seg">
+<label><input type="radio" name="cli" value="people"><span>أفراد</span></label>
+<label><input type="radio" name="cli" value="firms"><span>شركات</span></label>
+<label><input type="radio" name="cli" value="public"><span>صفقات عمومية</span></label></div></div>
+<div class="full"><label>إدخال مستثمرين أو شركاء لاحقاً</label><div class="seg">
+<label><input type="radio" name="inv" value="no"><span>لا</span></label>
+<label><input type="radio" name="inv" value="maybe"><span>ربما</span></label>
+<label><input type="radio" name="inv" value="yes"><span>نعم</span></label></div></div>
+<div class="full"><button type="button" class="btn ghost" id="reset">إعادة المثال</button></div>
+</form>
+</div>
+</section>
+
+<section class="band" id="tax">
+<div class="in">
+<h2 id="tax-h"></h2>
+<p class="note" id="tax-lead"></p>
+<div class="exh">
+<div class="lab">الشكل 1</div>
+<div class="cap">الضرائب والاشتراكات السنوية حسب الشكل القانوني، بالدينار</div>
+<div class="keys"><span style="--c:var(--ink)">الضريبة الرئيسية</span><span style="--c:var(--blue)">CASNOS</span><span style="--c:var(--b2)">الأرباح الموزّعة</span><span style="--c:var(--b3)">المحاسب</span></div>
+<div class="scroll"><table class="stack"><thead><tr><th>الشكل</th><th class="n">الضريبة</th><th class="n">CASNOS</th><th class="n">الأرباح الموزّعة</th><th class="n">المحاسب</th><th>المجموع السنوي</th><th class="n">يبقى لك</th></tr></thead><tbody id="tax-b"></tbody></table></div>
+<p class="src" id="tax-src"></p>
+</div>
+</div>
+</section>
+
+<section class="band soft" id="cost">
+<div class="in">
+<h2 id="cost-h"></h2>
+<p class="note">السجل التجاري لا يُفتح دون عقد كراء أو توطين مسجّل عند الموثّق. هذا أكبر بند في التأسيس.</p>
+<div class="two">
+<div class="exh">
+<div class="lab">الشكل 2</div>
+<div class="cap">تكلفة عنوان المقر في السنة الأولى</div>
+<div class="lease" id="lease"></div>
+<p class="src">المصدر: أسعار مطبّقة في الأغواط، 2026. التوطين في N1: ‏8,000 دج شهرياً + 8,000 دج لتسجيل العقد.</p>
+</div>
+<div class="exh">
+<div class="lab">الشكل 3</div>
+<div class="cap">رسوم التأسيس دون الكراء</div>
+<div class="scroll"><table class="stack"><thead><tr><th>الشكل</th><th class="n">الموثّق</th><th class="n">CNRC</th><th class="n">المجموع</th></tr></thead><tbody id="cost-b"></tbody></table></div>
+<p class="src">CNRC: ‏800 دج شهادة التسمية، 4,000 دج لدى الضرائب، 4,000 دج للقيد؛ حتى 20,000 دج مع كثرة الشركاء.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="steps">
+<div class="in">
+<h2 id="steps-h"></h2>
+<ol class="steps" id="steps-l"></ol>
+</div>
+</section>
+
+<footer class="band">
+<div class="in two">
+<div>
+<h2>راجع اختيارك معنا قبل الموثّق</h2>
+<p>في Coworking Space N1 بالأغواط نراجع معك الشكل المناسب، ونوفّر عقد التوطين الذي تحتاجه لفتح السجل التجاري.</p>
+<p class="note" style="color:#8fa3b5">الأداة توجيهية والأرقام تقديرية، ولا تُغني عن محاسب أو موثّق.</p>
+<a class="btn" href="#top">أعد الحساب بأرقام أخرى</a>
+</div>
+<div>
+<h3 style="color:#fff">المنهجية والمصادر</h3>
+<ol id="src"></ol>
+</div>
+</div>
+</footer>
+
+<script>
+{
+/* ===== كل الأرقام هنا: عدّلها عند صدور قانون مالية جديد ===== */
+const C={
+  law:'قانون المالية 2026 (القانون 25-17 المؤرخ في 14 ديسمبر 2025)',
+  ae:{cap:5e6,rate:.005,min:10000,casnos:24000},
+  ifu:{cap:8e6,goods:.05,services:.12,min:10000},
+  casnos:{rate:.15,min:43200,max:864000},
+  ibs:{production:.19,other:.26},
+  div:.10,
+  cnasEmp:.26,
+  acc:96000,
+  irg:[[240000,0],[480000,.23],[960000,.27],[1920000,.30],[3840000,.33],[Infinity,.35]],
+  labelYears:4,
+  spa:{min:7,cap:1e6},
+  notary:{eurl:[25000,35000],sarl:[25000,35000],spas:[25000,35000],spa:[35000,50000]},
+  cnrc:{pp:[8000,8000],eurl:[8800,14000],sarl:[8800,20000],spas:[8800,14000],spa:[14000,20000]},
+  lease:{notary:[15000,20000]},
+  n1:{month:8000,notary:8000}
+};
+const F={
+  ae:{n:'مقاول ذاتي',s:'تسجيل لدى الوكالة الوطنية للمقاول الذاتي'},
+  pp:{n:'شخص طبيعي',s:'تاجر مسجّل في السجل التجاري، نظام IFU'},
+  eurl:{n:'EURL',s:'مؤسسة ذات الشخص الوحيد وذات المسؤولية المحدودة'},
+  sarl:{n:'SARL',s:'شركة ذات المسؤولية المحدودة'},
+  spa:{n:'SPA',s:'شركة المساهمة'},
+  spas:{n:'SPAS',s:'شركة المساهمة البسيطة، للمؤسسات الناشئة'}
+};
+const STEPS={
+  ae:['أنشئ حسابك على منصة الوكالة الوطنية للمقاول الذاتي وحدّد نشاطك','احصل على بطاقة المقاول الذاتي ورقم التعريف الجبائي','انخرط في CASNOS؛ الاشتراك يُدفع خلال السنة لا عند التسجيل','صرّح برقم أعمالك وادفع 0.5% منه، دون تجاوز 5 ملايين دج'],
+  pp:['احجز عقد كراء أو توطين وسجّله عند الموثّق','افتح السجل التجاري لدى CNRC بالعنوان والنشاط','سجّل في مصلحة الضرائب (نظام IFU) واحصل على الرقم الجبائي','انخرط في CASNOS وادفع الاشتراك قبل نهاية السنة'],
+  eurl:['احصل على شهادة عدم سبق التسمية من CNRC (‏800 دج)','حرّر القانون الأساسي عند الموثّق وأودع رأس المال','وقّع عقد الكراء أو التوطين وسجّله عند الموثّق','افتح السجل التجاري، ثم الرقم الجبائي والحساب البنكي، وانخرط في CASNOS'],
+  sarl:['اتفقوا على الحصص والمسيّر واحصلوا على شهادة التسمية','حرّروا القانون الأساسي عند الموثّق وأودعوا رأس المال','وقّعوا عقد الكراء أو التوطين وسجّلوه عند الموثّق','افتحوا السجل التجاري، ثم الرقم الجبائي والحساب البنكي'],
+  spa:['اجمع 7 مساهمين على الأقل ورأس مال لا يقل عن مليون دج','حرّر القانون الأساسي عند الموثّق وعيّن مجلس الإدارة ومحافظ الحسابات','وقّع عقد الكراء أو التوطين وسجّله عند الموثّق','افتح السجل التجاري، ثم الرقم الجبائي والحساب البنكي'],
+  spas:['تأكّد من وسم «مؤسسة ناشئة» على منصة startup.dz','حرّر القانون الأساسي عند الموثّق؛ يكفي مساهم واحد ورأس المال حرّ','وقّع عقد الكراء أو التوطين وسجّله عند الموثّق','افتح السجل التجاري واستفد من الإعفاءات المرتبطة بالوسم']
+};
+const SAMPLE={desc:'مكتب تصميم جرافيك وتسيير صفحات التواصل الاجتماعي للمحلات في الأغواط',act:'services',partners:1,label:'no',ca:3600000,exp:1200000,cap:200000,emp:0,sal:40000,rent:25000,risk:'small',cli:'people',inv:'no'};
+const KEY='n1-legal-form-v1';
+const $=id=>document.getElementById(id);
+const num=n=>Math.round(n).toLocaleString('fr-FR').replace(/ | /g,',');
+const fmt=n=>num(n)+' دج';
+const rng=a=>!a[1]?'مجاني':a[0]===a[1]?fmt(a[0]):num(a[0])+' – '+fmt(a[1]);
+const short=n=>n>=1e6?(n/1e6).toLocaleString('fr-FR',{maximumFractionDigits:2})+' مليون دج':n>=1e3?Math.round(n/1e3)+' ألف دج':'';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const fields=['desc','act','partners','label','ca','exp','cap','emp','sal','rent'],radios=['risk','cli','inv'];
+function put(v){fields.forEach(k=>$(k).value=v[k]);radios.forEach(k=>{const r=document.querySelector(`input[name=${k}][value=${v[k]}]`);if(r)r.checked=true})}
+function get(){const v={};fields.forEach(k=>v[k]=$(k).value);radios.forEach(k=>v[k]=(document.querySelector(`input[name=${k}]:checked`)||{}).value||SAMPLE[k]);
+ ['partners','ca','exp','cap','emp','sal','rent'].forEach(k=>v[k]=Math.max(0,+v[k]||0));v.partners=Math.max(1,Math.round(v.partners));return v}
+
+function irg(x){let t=0,lo=0;for(const[hi,r]of C.irg){if(x>lo)t+=(Math.min(x,hi)-lo)*r;lo=hi}return t}
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const goodsLike=a=>['goods','production','import'].includes(a);
+
+function eligible(f,v){
+ const alone=v.partners===1;
+ if(v.act==='regulated')return 'المهن المنظّمة تخضع لقوانين هيئاتها';
+ if(f==='ae'){if(!alone)return 'للشخص الواحد فقط';if(v.ca>C.ae.cap)return 'رقم الأعمال يتجاوز 5 ملايين دج';if(v.emp>0)return 'غير مخصّص للتوظيف؛ تحقّق من شروط الوكالة';if(v.act==='production')return 'النشاط الإنتاجي غير مدرج غالباً';return ''}
+ if(f==='pp'||f==='eurl')return alone?'':'للشخص الواحد فقط';
+ if(f==='sarl')return v.partners<2?'تحتاج شريكين على الأقل':v.partners>50?'50 شريكاً كحد أقصى':'';
+ if(f==='spa')return v.partners<C.spa.min?'تحتاج 7 مساهمين على الأقل':'';
+ if(f==='spas')return v.label==='yes'?'':'تتطلّب وسم «مؤسسة ناشئة»';
+}
+
+function taxes(f,v){
+ const emp=v.emp*v.sal*12*C.cnasEmp, P=v.ca-v.exp-emp, Pp=Math.max(P,0);
+ let tax=0,soc=0,div=0,acc=0,note='';
+ if(f==='ae'){tax=Math.max(C.ae.rate*v.ca,C.ae.min);soc=C.ae.casnos;note='IFU ‏0.5% من رقم الأعمال'}
+ else if(f==='pp'){if(v.ca<=C.ifu.cap){const r=goodsLike(v.act)?C.ifu.goods:C.ifu.services;tax=Math.max(r*v.ca,C.ifu.min);note=`IFU ‏${r*100}% من رقم الأعمال`}else{tax=irg(Pp);acc=C.acc;note='النظام الحقيقي: IRG حسب السلّم'}soc=clamp(C.casnos.rate*Pp,C.casnos.min,C.casnos.max)}
+ else{const r=v.act==='production'?C.ibs.production:C.ibs.other;tax=f==='spas'?0:r*Pp;note=f==='spas'?`إعفاء من IBS لمدة ${C.labelYears} سنوات`:`IBS ‏${r*100}% من الربح`;soc=C.casnos.min;acc=C.acc;div=C.div*Math.max(P-tax-soc-acc,0)}
+ const total=tax+soc+div+acc;return{tax,soc,div,acc,total,net:P-total,note,P,emp}
+}
+
+function pick(v){
+ const why=[];let main,alt,warn='';
+ if(v.act==='regulated')return{main:null,why:['المهن الحرة المنظّمة (الطب، المحاماة، التوثيق، الهندسة المعتمدة) لها شروط تحدّدها هيئاتها المهنية.'],warn:'راجع النقابة أو المنظمة المهنية المختصة قبل أي خطوة.'};
+ if(v.act==='craft')warn='الحِرف تُسجَّل غالباً في غرفة الصناعة التقليدية والحِرف، لا في CNRC.';
+ if(v.label==='yes'){main='spas';alt=v.partners>=2?'sarl':'eurl';why.push('لديك وسم «مؤسسة ناشئة»: SPAS مرنة، بلا حد أدنى للشركاء أو لرأس المال.','تستفيد من الإعفاءات الجبائية المرتبطة بالوسم.','تسهّل دخول المستثمرين لاحقاً عبر الأسهم.')}
+ else if(v.partners>=2){
+  if(v.partners>50||(v.partners>=C.spa.min&&v.inv==='yes')){main='spa';alt=v.partners<=50?'sarl':null;why.push(`${v.partners} مساهمين ونيّة إدخال مستثمرين: شركة المساهمة مصمّمة لذلك.`,'الأسهم أسهل تداولاً من الحصص.');if(v.cap<C.spa.cap)warn='SPA تتطلّب رأس مال لا يقل عن مليون دج دون اللجوء العلني للادّخار، ورأس مالك الحالي أقل.'}
+  else{main='sarl';alt=v.partners>=C.spa.min?'spa':null;why.push(`أنتم ${v.partners} شركاء: SARL هي الشكل الطبيعي من 2 إلى 50 شريكاً.`,'مسؤولية كل شريك محدودة بحصّته، وأموالكم الشخصية محمية.','رأس المال حرّ يحدّده القانون الأساسي.')}
+ } else {
+  const aeOk=!eligible('ae',v),big=v.risk==='big',pub=v.cli==='public';
+  if(aeOk&&v.risk==='small'&&!pub&&v.inv!=='yes'){main='ae';alt=v.ca>C.ae.cap*.7?'eurl':'pp';why.push(`رقم أعمالك (${short(v.ca)}) تحت سقف 5 ملايين دج.`,'ضريبة 0.5% فقط من رقم الأعمال، وإجراءات خفيفة بلا موثّق ولا سجل تجاري.','مخاطرتك صغيرة، فلا تحتاج حماية شركة الآن.')}
+  else if(v.ca<=C.ifu.cap&&!big&&!pub&&v.inv!=='yes'){main='pp';alt='eurl';why.push(`رقم أعمالك (${short(v.ca)}) تحت سقف IFU البالغ 8 ملايين دج.`,'تأسيس سريع وغير مكلف، ومحاسبة مبسّطة.','لكن مسؤوليتك غير محدودة: أموالك الشخصية تضمن ديون النشاط.')}
+  else{main='eurl';alt=v.ca<=C.ifu.cap&&!big?'pp':null;
+   if(big)why.push('مخاطرتك كبيرة: EURL تفصل أموالك الشخصية عن ديون المؤسسة.');
+   if(pub||v.cli==='firms')why.push('الشركات والصفقات العمومية تفضّل التعامل مع شخص معنوي.');
+   if(v.ca>C.ifu.cap)why.push(`رقم أعمالك (${short(v.ca)}) يتجاوز سقف IFU، فستكون في النظام الحقيقي على كل حال.`);
+   if(v.inv==='yes')why.push('تتحوّل EURL بسهولة إلى SARL عند دخول شريك.');
+   if(why.length<2)why.push('تعطيك مصداقية أكبر أمام البنوك والزبائن.')}
+ }
+ if(alt&&eligible(alt,v))alt=null;
+ return{main,alt,why,warn}
+}
+const ALT={ae:'ابدأ به، وانتقل إلى الشكل المقترح عندما يكبر نشاطك.',pp:'أرخص في التأسيس، لكن دون حماية لأموالك الشخصية.',eurl:'إذا كبرت المخاطرة أو اقترب رقم أعمالك من السقف.',sarl:'إن بقيتم شركاء قليلين دون مستثمرين.',spa:'إن جاء مستثمرون كثيرون.'};
+function setup(f){if(f==='ae')return[0,0];const n=C.notary[f]||[0,0],c=C.cnrc[f];return[n[0]+c[0],n[1]+c[1]]}
+
+const ORDER=['ae','pp','eurl','sarl','spa','spas'];
+function render(){
+ const v=get();
+ try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}
+ $('ca-t').textContent=short(v.ca);$('cap-t').textContent=short(v.cap);
+ const r=pick(v);
+ if(!r.main){$('res').innerHTML=`<div class="k">التوصية</div><div class="form" style="font-size:clamp(32px,4vw,44px)">لا توصية آلية</div><p class="sub">${r.why[0]}</p><div class="warn">${r.warn}</div>`}
+ else{const t=taxes(r.main,v);
+  $('res').innerHTML=`<div class="k">الشكل الأنسب لمشروعك</div><div class="form">${F[r.main].n}</div><div class="sub">${F[r.main].s}</div>
+  ${r.warn?`<div class="warn">${r.warn}</div>`:''}<ul>${r.why.map(w=>`<li>${w}</li>`).join('')}</ul>
+  <div class="figs"><div><b>${fmt(t.total)}</b><span>ضرائب واشتراكات في السنة</span></div><div><b>${fmt(t.net)}</b><span>يبقى لك في السنة</span></div><div><b>${rng(setup(r.main))}</b><span>رسوم التأسيس دون الكراء</span></div></div>
+  ${r.alt?`<p class="alt">البديل: <b>${F[r.alt].n}</b>. ${ALT[r.alt]||''}</p>`:''}`}
+
+ // الشكل 1
+ const rows=ORDER.map(f=>({f,no:eligible(f,v),t:taxes(f,v)}));
+ const ok=rows.filter(x=>!x.no),mx=Math.max(1,...ok.map(x=>x.t.total));
+ const P=v.ca-v.exp-v.emp*v.sal*12*C.cnasEmp;
+ if(r.main&&ok.length>1){const me=rows.find(x=>x.f===r.main).t,others=ok.filter(x=>x.f!==r.main).sort((a,b)=>b.t.total-a.t.total)[0];
+  const d=others.t.total-me.total;
+  $('tax-h').textContent=d>0?`مع ${F[r.main].n} تدفع ${short(me.total)||fmt(me.total)} في السنة، أي ${short(d)} أقل من ${F[others.f].n}`:`${F[r.main].n} ليس الأرخص ضريبياً، لكنه الأنسب لوضعك`;}
+ else $('tax-h').textContent='الضرائب والاشتراكات حسب كل شكل متاح لك';
+ $('tax-lead').textContent=`على رقم أعمال ${fmt(v.ca)} وربح قبل الضريبة ${fmt(P)}${v.emp?`، بعد ${fmt(v.emp*v.sal*12*C.cnasEmp)} حصة المستخدم في CNAS`:''}.`;
+ $('tax-b').innerHTML=rows.map(({f,no,t})=>{const w=x=>(x/mx*100).toFixed(2)+'%';
+  return `<tr class="${f===r.main?'best':''} ${no?'no':''}"><td><b>${F[f].n}</b>${f===r.main?'<span class="pill">مقترح</span>':''}<small>${no?esc(no):t.note}</small></td>
+  <td class="n">${no?'—':num(t.tax)}</td><td class="n">${no?'—':num(t.soc)}</td><td class="n">${no||!t.div?'—':num(t.div)}</td><td class="n">${no||!t.acc?'—':num(t.acc)}</td>
+  <td class="barc">${no?'<span class="note">غير متاح لك</span>':`<div class="stk"><i class="c1" style="width:${w(t.tax)}"></i><i class="c2" style="width:${w(t.soc)}"></i><i class="c3" style="width:${w(t.div)}"></i><i class="c4" style="width:${w(t.acc)}"></i></div><div class="tot"><b>${fmt(t.total)}</b></div>`}</td>
+  <td class="n">${no?'—':`<b>${num(t.net)}</b>`}</td></tr>`}).join('');
+ $('tax-src').textContent=`المصدر: ${C.law}؛ مرسوم CASNOS ‏26-257. الشركات: نفترض توزيع كل الربح الصافي (ضريبة ${C.div*100}%)، واشتراك المسيّر في CASNOS على الحد الأدنى، وأتعاب محاسب ${fmt(C.acc)} سنوياً. TVA يدفعها الزبون فلم تُحسب.`;
+
+ // الشكل 2 و3
+ const ln=[v.rent*12+C.lease.notary[0],v.rent*12+C.lease.notary[1]],l1=C.n1.month*12+C.n1.notary,lm=Math.max(ln[1],l1,1),sv=[ln[0]-l1,ln[1]-l1];
+ $('cost-h').textContent=sv[0]>0?`التوطين في N1 يوفّر عليك ${short(sv[0])} في السنة الأولى مقارنة بمحل عادي`:'تكلفة عنوان المقر في السنة الأولى';
+ const L=(name,total,rent,nt,sub)=>`<div class="lrow"><div class="t"><span>${name}</span><b>${total}</b></div><div class="stk"><i class="c1" style="width:${(rent/lm*100).toFixed(2)}%"></i><i class="c3" style="width:${(nt/lm*100).toFixed(2)}%"></i></div><small>${sub}</small></div>`;
+ $('lease').innerHTML=`<div class="keys"><span style="--c:var(--ink)">الكراء لـ 12 شهراً</span><span style="--c:var(--b2)">تسجيل العقد عند الموثّق</span></div>`
+  +L('محل عادي',rng(ln),v.rent*12,C.lease.notary[1],`${fmt(v.rent)} شهرياً + ${rng(C.lease.notary)} للموثّق`)
+  +L('التوطين في Coworking Space N1',fmt(l1),C.n1.month*12,C.n1.notary,`${fmt(C.n1.month)} شهرياً + ${fmt(C.n1.notary)} للموثّق`)
+  +(sv[0]>0?`<div><div class="note">التوفير في السنة الأولى</div><div class="big">${rng(sv)}</div>${r.main==='ae'?'<small>المقاول الذاتي لا يحتاج سجلاً تجارياً، فالتوطين اختياري له.</small>':''}</div>`:'');
+ $('cost-b').innerHTML=ORDER.map(f=>{const no=eligible(f,v),n=C.notary[f],c=C.cnrc[f];return `<tr class="${f===r.main?'best':''} ${no?'no':''}"><td><b>${F[f].n}</b>${f===r.main?'<span class="pill">مقترح</span>':''}</td><td class="n">${n?rng(n):'لا يلزم'}</td><td class="n">${c?rng(c):'مجاني'}</td><td class="n"><b>${rng(setup(f))}</b></td></tr>`}).join('');
+
+ // الخطوات
+ const s=r.main||'pp';
+ $('steps-h').textContent=r.main?`أربع خطوات لتأسيس ${F[s].n}`:'الخطوات العامة للتأسيس';
+ $('steps-l').innerHTML=STEPS[s].map((x,i)=>`<li><b>${i+1}</b>${x}</li>`).join('');
+}
+
+$('src').innerHTML=[
+ `المرجع: ${C.law}.`,
+ `مقاول ذاتي: IFU ‏0.5%، حد أدنى ${fmt(C.ae.min)}، سقف ${fmt(C.ae.cap)}، CASNOS جزافي ${fmt(C.ae.casnos)}.`,
+ `IFU للأشخاص الطبيعيين: 5% للسلع والإنتاج، 12% للخدمات، سقف ${fmt(C.ifu.cap)}.`,
+ `IBS: ‏19% للإنتاج، 23% للبناء والسياحة، 26% لباقي الأنشطة. الأرباح الموزّعة: ${C.div*100}%.`,
+ `CASNOS: ‏15% من الدخل، حد أدنى ${fmt(C.casnos.min)} (مرسوم 26-257، يُرجى التأكد)، يُدفع خلال السنة لا عند التأسيس.`,
+ 'رسوم الموثّق وCNRC والتوطين: أسعار مطبّقة محلياً في الأغواط.'
+].map(x=>`<li>${x}</li>`).join('');
+
+let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+put(Object.assign({},SAMPLE,saved||{}));
+$('f').addEventListener('input',render);$('f').addEventListener('change',render);
+$('reset').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}put(SAMPLE);render()});
+render();
+}
+</script>
+</body>
+</html>
