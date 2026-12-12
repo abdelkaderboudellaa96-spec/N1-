@@ -218,7 +218,7 @@ select:invalid{color:var(--mfg)}
 .saving span{font-weight:500}
 .fees{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:14px}
 .fee{padding:18px;cursor:pointer;display:flex;flex-direction:column;transition:transform .3s var(--ease)}
-.fee:hover{transform:translateY(-3px)}
+@media(hover:hover){.fee:hover{transform:translateY(-3px)}}
 .fee.sel{box-shadow:var(--sh-lg),inset 0 0 0 2px var(--y)}
 .saving[hidden]{display:none}
 .feehint{font-size:14px;color:var(--mfg);margin:-8px 0 14px}
@@ -233,11 +233,14 @@ select:invalid{color:var(--mfg)}
 .finfo dt{color:#9d9d97}.finfo dd{margin:0;color:#f3f3f1}
 .finfo .close{background:rgb(255 255 255/.08);color:#fff}
 .rec .six button{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:rgb(255 255 255/.05);border-radius:14px;padding:10px 14px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.06);transition:background .25s,box-shadow .25s,transform .25s var(--ease)}
-.rec .six button:hover{background:rgb(227 6 19/.16);box-shadow:inset 0 0 0 1px rgb(227 6 19/.6);transform:translateY(-2px)}
+@media(hover:hover){.rec .six button:hover{background:rgb(227 6 19/.16);box-shadow:inset 0 0 0 1px rgb(227 6 19/.6);transform:translateY(-2px)}}
+.rec .six button:active{background:rgb(227 6 19/.16)}
 .rec .six button:focus-visible{outline:2.5px solid var(--y);outline-offset:2px}
 .rec .six b{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .rec .six b em{font:600 12px var(--b);font-style:normal;color:var(--y)}
-.rec .demo{font-size:14px;color:#ffd2d4;background:rgb(227 6 19/.14);border-radius:12px;padding:8px 12px;margin:0 0 14px}
+.rec .demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;font-size:14px;color:#ffd2d4;background:rgb(227 6 19/.14);border-radius:12px;padding:8px 12px;margin:0 0 14px}
+.rec .back{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;color:#111;font:700 14px var(--h)}
+.rec .back:hover{background:#f1efe9}.rec .back:focus-visible{outline:2.5px solid var(--y);outline-offset:2px}
 .rec .form[data-info],.alt b[data-info]{cursor:pointer;text-decoration:underline dotted rgb(255 255 255/.35);text-underline-offset:8px}
 .fee h3{font-size:17px;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .fee b{display:block;font:600 19px/1.4 var(--lat);margin:4px 0 8px}
@@ -346,11 +349,11 @@ footer ol{padding-inline-start:20px;margin:8px 0 0;display:grid;gap:4px}
 <h2 style="margin:0">فضاؤنا: مكان حقيقي تعمل فيه وتستقبل فيه زبائنك</h2></div>
 <p class="lead" style="margin:0;max-width:44ch">اضغط على أي صورة لتحجزها أو لتسأل عنها.</p></div>
 <div class="gal">
-<a class="ph card spot big" href="booking.html?s=room"><span class="pz"><img src="img/meeting-room.jpg" alt="قاعة الاجتماعات في N1: طاولة بيضاء مع ثمانية كراسٍ ونافذة" width="1280" height="960" loading="lazy" decoding="async"></span><span class="cap"><b>قاعة الاجتماعات</b><span>ابتداءً من 3,000 دج لكل ساعة ونصف <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span></span></a>
-<a class="ph card spot" href="contact.html"><span class="pz"><img src="img/reception.jpg" alt="مكتب الاستقبال في N1 بواجهة من الرخام" width="1280" height="960" loading="lazy" decoding="async"></span><span class="cap"><b>الاستقبال والتوطين</b><span>التوطين بـ 8,000 دج شهرياً <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span></span></a>
-<a class="ph card spot" href="booking.html?s=office"><span class="pz"><img src="img/office-2.jpg" alt="مكتب خاص مضيء بطاولة على شكل L وخزانة" width="1280" height="960" loading="lazy" decoding="async"></span><span class="cap"><b>مكتب خاص</b><span>ابتداءً من 2,000 دج / ساعة <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span></span></a>
-<a class="ph card spot" href="booking.html?s=office"><span class="pz"><img src="img/office-1.jpg" alt="مكتب مجهّز بحاسوب وطابعة وخزانة ملفات" width="1280" height="960" loading="lazy" decoding="async"></span><span class="cap"><b>مكتب مجهّز</b><span>حاسوب وطابعة وخزانة <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span></span></a>
-<a class="ph card spot" href="booking.html?s=expert&amp;who=legal"><span class="pz"><img src="img/office-3.jpg" alt="مكتب الاستشارة مع أريكة للزوار" width="1280" height="960" loading="lazy" decoding="async"></span><span class="cap"><b>مكتب الاستشارة</b><span>جلسة مع الخبير القانوني <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span></span></a>
+<a class="ph card spot big" href="booking.html?s=room"><span class="pz"><img src="img/meeting-room.jpg" alt="قاعة الاجتماعات في N1: طاولة بيضاء مع ثمانية كراسٍ ونافذة" width="800" height="600" loading="lazy" decoding="async"></span><span class="cap"><b>قاعة الاجتماعات</b><span>ابتداءً من 3,000 دج لكل ساعة ونصف <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span></span></a>
+<a class="ph card spot" href="contact.html"><span class="pz"><img src="img/reception.jpg" alt="مكتب الاستقبال في N1 بواجهة من الرخام" width="980" height="735" loading="lazy" decoding="async"></span><span class="cap"><b>الاستقبال والتوطين</b><span>التوطين بـ 8,000 دج شهرياً <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span></span></a>
+<a class="ph card spot" href="booking.html?s=office"><span class="pz"><img src="img/office-2.jpg" alt="مكتب خاص مضيء بطاولة على شكل L وخزانة" width="940" height="705" loading="lazy" decoding="async"></span><span class="cap"><b>مكتب خاص</b><span>ابتداءً من 2,000 دج / ساعة <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span></span></a>
+<a class="ph card spot" href="booking.html?s=office"><span class="pz"><img src="img/office-1.jpg" alt="مكتب مجهّز بحاسوب وطابعة وخزانة ملفات" width="880" height="660" loading="lazy" decoding="async"></span><span class="cap"><b>مكتب مجهّز</b><span>حاسوب وطابعة وخزانة <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span></span></a>
+<a class="ph card spot" href="booking.html?s=expert&amp;who=legal"><span class="pz"><img src="img/office-3.jpg" alt="مكتب الاستشارة مع أريكة للزوار" width="1120" height="840" loading="lazy" decoding="async"></span><span class="cap"><b>مكتب الاستشارة</b><span>جلسة مع الخبير القانوني <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span></span></a>
 </div>
 </div></section>
 
@@ -606,7 +609,7 @@ function render(e){
  try{localStorage.setItem('n1-legal-form-result',JSON.stringify({key:r.main,form:r.main?F[r.main].n:null,activity:$('act').selectedOptions[0]?.text,partners:v.partners,ca:v.ca,tax:r.main?taxes(r.main,v).total:null}))}catch(e){}
  if(!r.main)$('res').innerHTML=`<div class="k"><i></i>التوصية</div><div class="form" style="font-size:clamp(32px,4vw,46px)">لا توصية آلية</div><p class="sub">${r.why[0]}</p><div class="warn">${ic('warn')}<span>${r.warn}</span></div>`;
  else{const t=taxes(r.main,v);
-  $('res').innerHTML=`<div class="k"><i></i>الشكل القانوني الأنسب لمشروعك</div>${presetOf?`<p class="demo">مثال نموذجي لـ ${F[presetOf].n}. غيّر الأرقام في الاستمارة لتناسب مشروعك.</p>`:''}<div class="form" data-info="${r.main}" role="button" tabindex="0" title="ما هو ${F[r.main].n}؟">${F[r.main].n}</div><div class="sub">${F[r.main].s}</div>
+  $('res').innerHTML=`<div class="k"><i></i>الشكل القانوني الأنسب لمشروعك</div>${presetOf?`<div class="demo"><span>مثال نموذجي لـ ${F[presetOf].n}. غيّر الأرقام في الاستمارة لتناسب مشروعك.</span><button type="button" class="back" id="back6">→ رجوع إلى الأشكال الستة</button></div>`:''}<div class="form" data-info="${r.main}" role="button" tabindex="0" title="ما هو ${F[r.main].n}؟">${F[r.main].n}</div><div class="sub">${F[r.main].s}</div>
   ${r.warn?`<div class="warn">${ic('warn')}<span>${r.warn}</span></div>`:''}<ul>${r.why.map(w=>`<li>${ic('check')}<span>${w}</span></li>`).join('')}</ul>
   <div class="figs"><div><b id="fig-total">${fmt(t.total)}</b><span>ضرائب واشتراكات / سنة</span></div><div><b id="fig-net">${fmt(t.net)}</b><span>يبقى لك / سنة</span></div><div><b>${rng(setup(r.main))}</b><span>رسوم التأسيس</span></div></div>
   ${r.alt?`<p class="alt">البديل: <b data-info="${r.alt}" role="button" tabindex="0">${F[r.alt].n}</b>. ${ALT[r.alt]||''}</p>`:''}
@@ -928,7 +931,8 @@ $('f').addEventListener('input',render);$('f').addEventListener('change',render)
 $('reset').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}touched=false;put(EMPTY);render()});
 $('demo').addEventListener('click',()=>{touched=true;presetOf=null;put(SAMPLE);render()});
 /* بطاقة التوصية: تجربة شكل بمثال نموذجي، أو فتح شرحه */
-$('res').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){touched=true;const f=b.dataset.p;put(Object.assign({},EMPTY,PRESET[f]));presetOf=f;render();return}
+$('res').addEventListener('click',e=>{if(e.target.closest('#back6')){try{localStorage.removeItem(KEY)}catch(err){}touched=false;presetOf=null;put(EMPTY);render();const y=$('res').getBoundingClientRect().top+scrollY-100;if(lenis)lenis.scrollTo(y);else scrollTo({top:y});return}
+ const b=e.target.closest('[data-p]');if(b){touched=true;const f=b.dataset.p;put(Object.assign({},EMPTY,PRESET[f]));presetOf=f;render();return}
  const inf=e.target.closest('[data-info]');if(inf)showInfo(inf.dataset.info,true)});
 $('res').addEventListener('keydown',e=>{const inf=e.target.closest('[data-info]');if(inf&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showInfo(inf.dataset.info,true)}});
 /* بطاقات الضرائب: تنقلب إلى المرجع القانوني */
