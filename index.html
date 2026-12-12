@@ -49,18 +49,24 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 
 /* nav */
 nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--hair)}
-nav .in{display:flex;align-items:center;gap:26px;padding-block:10px;flex-wrap:wrap}
+nav .in{display:flex;align-items:center;gap:26px;padding-block:10px;padding-inline:max(5vw,18px);max-width:calc(1180px + 2*max(5vw,18px));flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);margin-inline-end:auto}
 .logo svg{width:56px;height:34px;color:var(--fg)}
 .wm{font:800 20px/1 var(--lat);direction:ltr;unicode-bidi:isolate;white-space:nowrap}.wm b{color:var(--y);font-weight:800}
 .wm small{display:flex;align-items:center;gap:7px;font:600 9.5px/1.7 var(--lat);letter-spacing:.42em;color:var(--mfg);margin-top:3px}
 .wm small::before,.wm small::after{content:"";flex:1;height:2.5px;border-radius:2px;background:var(--y)}
-nav .links{display:flex;gap:4px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}nav .links::-webkit-scrollbar{display:none}
-nav .links a{color:var(--mfg);text-decoration:none;font-weight:500;font-size:15px;padding:9px 14px;border-radius:999px;transition:color .25s,background .25s}
+nav .links{position:relative;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}nav .links::-webkit-scrollbar{display:none}
+nav .links a{flex:none;display:inline-flex;align-items:center;min-height:44px;color:var(--mfg);text-decoration:none;font-weight:500;font-size:15px;padding:0 14px;border-radius:999px;transition:color .3s,background .25s}
 nav .links a:hover{color:var(--fg);background:var(--soft)}
+nav .links a.on{color:var(--fg);font-weight:700}
+/* الضرائب: جانباً، بخط أخف وفاصل */
+nav .links a.aside{font-size:14px;opacity:.75;margin-inline-start:6px;position:relative}
+nav .links a.aside::before{content:"";position:absolute;inset-inline-start:-5px;top:30%;bottom:30%;width:1px;background:var(--hair)}
+nav .links a.aside.on{opacity:1}
+/* خط أحمر واحد ينتقل من كلمة إلى كلمة */
+.ind{position:absolute;left:0;bottom:3px;height:2.5px;width:1px;border-radius:3px;background:var(--y);box-shadow:0 0 12px rgb(227 6 19/.7);transform-origin:left center;opacity:0;pointer-events:none;will-change:transform}
 nav .btn{min-height:44px;padding:8px 20px;font-size:15px}
-.prog{position:absolute;inset:auto 0 -1px;height:2px;background:var(--y);transform-origin:right center;transform:scaleX(0)}
-@media(max-width:800px){nav .links{order:3;width:100%}nav .btn{display:none}}
+@media(max-width:800px){nav .in{gap:6px 16px;padding-block:8px 2px}nav .links{order:3;width:calc(100% + 2*max(5vw,18px));margin-inline:calc(-1*max(5vw,18px));padding-inline:max(5vw,18px);-webkit-mask:linear-gradient(to left,transparent,#000 max(5vw,18px),#000 calc(100% - 40px),transparent);mask:linear-gradient(to left,transparent,#000 max(5vw,18px),#000 calc(100% - 40px),transparent)}nav .btn{display:none}}
 
 /* hero */
 .hero{position:relative;color:#fff;isolation:isolate}
@@ -174,6 +180,7 @@ input:focus,select:focus,textarea:focus{outline:none;background:var(--card);bord
 .plan .tag{align-self:flex-start;font:700 13px var(--b);background:var(--y);color:#fff;border-radius:999px;padding:3px 12px;margin-bottom:6px}
 .plan h3{display:flex;gap:10px;align-items:center;font-size:20px}
 .plan .amt{font:600 clamp(32px,4vw,46px)/1.25 var(--lat);white-space:nowrap;margin-top:6px}
+@media(max-width:520px){.plan{padding:24px 20px}.plan .amt{font-size:clamp(24px,7.2vw,32px);white-space:normal}.plan li{flex-wrap:wrap}}
 .plan .per{font-size:14px;color:var(--mfg)}.plan.hi .per{color:#a9a9a3}
 .plan ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px;font-size:15px}
 .plan li{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -232,9 +239,9 @@ footer ol{padding-inline-start:20px;margin:8px 0 0;display:grid;gap:4px}
 
 <nav aria-label="التنقّل الرئيسي"><div class="in">
 <a class="logo" href="#top" aria-label="N1 Co-work Space، الأغواط"><svg viewBox="0 0 200 120" aria-hidden="true"><use href="#milestone"/></svg><span class="wm"><b>N</b>1 <b>Co</b>-work<small>SPACE</small></span></a>
-<div class="links"><a href="#tool">التوصية</a><a href="#tax">الضرائب</a><a href="#cost">التأسيس</a><a href="#steps">الخطوات</a><a href="#space">فضاؤنا</a><a href="booking.html">احجز</a><a href="contact.html">تواصل معنا</a></div>
+<div class="links"><a href="#tool">التوصية</a><a href="#space">فضاؤنا</a><a href="#cost">التأسيس</a><a href="#steps">الخطوات</a><a href="booking.html">احجز</a><a href="contact.html">تواصل معنا</a><a href="#tax" class="aside">الضرائب</a><i class="ind" id="ind" aria-hidden="true"></i></div>
 <a class="btn shine" href="contact.html">احجز توطين مقرّك</a>
-</div><i class="prog" id="prog" aria-hidden="true"></i></nav>
+</div></nav>
 
 <header class="band hero" id="top"><div class="in">
 <div>
@@ -253,8 +260,8 @@ footer ol{padding-inline-start:20px;margin:8px 0 0;display:grid;gap:4px}
 
 <main>
 <section class="band tool" id="tool"><div class="in">
-<div class="head"><div><div class="eyebrow"><i></i>المرحلة 1 من 3</div><h2 style="margin:0">أخبرنا عن مشروعك، والتوصية تتغيّر معك</h2></div>
-<div class="steps3" aria-hidden="true"><b class="on"></b><b></b><b></b></div></div>
+<div class="head"><div><div class="eyebrow"><i></i>المرحلة 1 من 2</div><h2 style="margin:0">أخبرنا عن مشروعك، والتوصية تتغيّر معك</h2></div>
+<div class="steps3" aria-hidden="true"><b class="on"></b><b></b></div></div>
 <div class="grid">
 <form class="card spot rv" id="f" autocomplete="off" aria-label="أسئلة عن مشروعك">
 <fieldset><legend><span>1</span>نشاطك</legend>
@@ -286,33 +293,6 @@ footer ol{padding-inline-start:20px;margin:8px 0 0;display:grid;gap:4px}
 </div>
 </div></section>
 
-<section class="band" id="tax" style="padding-top:0"><div class="in">
-<div class="head"><div><div class="eyebrow"><i></i>المرحلة 2 من 3 · الضرائب السنوية</div><h2 id="tax-h" style="margin:0"></h2></div>
-<div class="steps3" aria-hidden="true"><b class="on"></b><b class="on"></b><b></b></div></div>
-<p class="lead" id="tax-lead" style="margin-top:-18px;margin-bottom:22px"></p>
-<div class="keys"><span><i class="c1"></i>الضريبة الرئيسية</span><span><i class="c2"></i>CASNOS</span><span><i class="c3"></i>الأرباح الموزّعة</span><span><i class="c4"></i>المحاسب</span></div>
-<div class="taxes" id="taxes"></div>
-<div class="nope" id="nope"></div>
-<p class="srcl" id="tax-src"></p>
-</div></section>
-
-<section class="band alt-bg" id="cost"><div class="in">
-<div class="head"><div><div class="eyebrow"><i></i>المرحلة 3 من 3 · أسعار شفافة</div><h2 id="cost-h" style="margin:0"></h2></div>
-<div class="steps3" aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b></div></div>
-<p class="lead" style="margin-top:-18px;margin-bottom:30px">السجل التجاري لا يُفتح دون عقد كراء أو توطين مسجّل عند الموثّق، وهو أكبر بند في تكلفة التأسيس.</p>
-<div class="price" id="price"></div>
-<div class="saving rv" id="saving"></div>
-<h3 style="font-size:22px;margin-bottom:16px">رسوم التأسيس حسب الشكل، دون الكراء</h3>
-<div class="fees" id="fees"></div>
-<p class="srcl">الموثّق: 25,000 – 35,000 دج للقانون الأساسي، حتى 50,000 دج لـ SPA. CNRC: ‏800 دج شهادة التسمية، 4,000 دج لدى الضرائب، 4,000 دج للقيد؛ حتى 20,000 دج مع كثرة الشركاء. أسعار مطبّقة في الأغواط، 2026.</p>
-</div></section>
-
-<section class="band" id="steps"><div class="in">
-<div class="eyebrow"><i></i>بعد الاختيار</div>
-<h2 id="steps-h"></h2>
-<ol class="tl" id="tl"></ol>
-</div></section>
-
 <section class="band alt-bg" id="space"><div class="in">
 <div class="head"><div><div class="eyebrow"><i></i>N1 Co-work Space · الأغواط</div>
 <h2 style="margin:0">فضاؤنا: مكان حقيقي تعمل فيه وتستقبل فيه زبائنك</h2></div>
@@ -324,6 +304,32 @@ footer ol{padding-inline-start:20px;margin:8px 0 0;display:grid;gap:4px}
 <a class="ph card spot" href="booking.html?s=office"><span class="pz"><img src="img/office-1.jpg" alt="مكتب مجهّز بحاسوب وطابعة وخزانة ملفات" width="1280" height="960" loading="lazy" decoding="async"></span><span class="cap"><b>مكتب مجهّز</b><span>حاسوب وطابعة وخزانة <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span></span></a>
 <a class="ph card spot" href="booking.html?s=expert&amp;who=legal"><span class="pz"><img src="img/office-3.jpg" alt="مكتب الاستشارة مع أريكة للزوار" width="1280" height="960" loading="lazy" decoding="async"></span><span class="cap"><b>مكتب الاستشارة</b><span>جلسة مع الخبير القانوني <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></span></span></a>
 </div>
+</div></section>
+
+<section class="band" id="cost"><div class="in">
+<div class="head"><div><div class="eyebrow"><i></i>المرحلة 2 من 2 · أسعار شفافة</div><h2 id="cost-h" style="margin:0"></h2></div>
+<div class="steps3" aria-hidden="true"><b class="on"></b><b class="on"></b></div></div>
+<p class="lead" style="margin-top:-18px;margin-bottom:30px">السجل التجاري لا يُفتح دون عقد كراء أو توطين مسجّل عند الموثّق، وهو أكبر بند في تكلفة التأسيس.</p>
+<div class="price" id="price"></div>
+<div class="saving rv" id="saving"></div>
+<h3 style="font-size:22px;margin-bottom:16px">رسوم التأسيس حسب الشكل، دون الكراء</h3>
+<div class="fees" id="fees"></div>
+<p class="srcl">الموثّق: 25,000 – 35,000 دج للقانون الأساسي، حتى 50,000 دج لـ SPA. CNRC: ‏800 دج شهادة التسمية، 4,000 دج لدى الضرائب، 4,000 دج للقيد؛ حتى 20,000 دج مع كثرة الشركاء. أسعار مطبّقة في الأغواط، 2026.</p>
+</div></section>
+
+<section class="band alt-bg" id="steps"><div class="in">
+<div class="eyebrow"><i></i>بعد الاختيار</div>
+<h2 id="steps-h"></h2>
+<ol class="tl" id="tl"></ol>
+</div></section>
+
+<section class="band" id="tax"><div class="in">
+<div class="head"><div><div class="eyebrow"><i></i>للاطلاع · الضرائب السنوية</div><h2 id="tax-h" style="margin:0"></h2></div></div>
+<p class="lead" id="tax-lead" style="margin-top:-18px;margin-bottom:22px"></p>
+<div class="keys"><span><i class="c1"></i>الضريبة الرئيسية</span><span><i class="c2"></i>CASNOS</span><span><i class="c3"></i>الأرباح الموزّعة</span><span><i class="c4"></i>المحاسب</span></div>
+<div class="taxes" id="taxes"></div>
+<div class="nope" id="nope"></div>
+<p class="srcl" id="tax-src"></p>
 </div></section>
 
 <section class="band final"><div class="in">
@@ -469,7 +475,7 @@ function render(){
   ${r.warn?`<div class="warn">${ic('warn')}<span>${r.warn}</span></div>`:''}<ul>${r.why.map(w=>`<li>${ic('check')}<span>${w}</span></li>`).join('')}</ul>
   <div class="figs"><div><b id="fig-total">${fmt(t.total)}</b><span>ضرائب واشتراكات / سنة</span></div><div><b id="fig-net">${fmt(t.net)}</b><span>يبقى لك / سنة</span></div><div><b>${rng(setup(r.main))}</b><span>رسوم التأسيس</span></div></div>
   ${r.alt?`<p class="alt">البديل: <b>${F[r.alt].n}</b>. ${ALT[r.alt]||''}</p>`:''}
-  <div class="ctarow"><a class="btn" href="#tax">قارن الضرائب <span class="arr">←</span></a><a class="btn ghost" href="booking.html?s=expert&amp;who=legal&amp;topic=%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B4%D9%83%D9%84%20%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A">احجز جلسة مع الخبير القانوني</a></div>`}
+  <div class="ctarow"><a class="btn" href="#cost">احسب تكلفة التأسيس <span class="arr">←</span></a><a class="btn ghost" href="booking.html?s=expert&amp;who=legal&amp;topic=%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1%20%D8%A7%D9%84%D8%B4%D9%83%D9%84%20%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A">احجز جلسة مع الخبير القانوني</a></div>`}
 
  const rows=ORDER.map(f=>({f,no:eligible(f,v),t:taxes(f,v)}));
  const ok=rows.filter(x=>!x.no).sort((a,b)=>a.t.total-b.t.total),bad=rows.filter(x=>x.no);
@@ -674,7 +680,6 @@ if(window.Lenis)lenis=new Lenis({autoRaf:!G,anchors:true,lerp:.09});
 if(G){
  if(ST){G.registerPlugin(ST);if(lenis)lenis.on('scroll',ST.update)}
  if(lenis){G.ticker.add(t=>lenis.raf(t*1000));G.ticker.lagSmoothing(0)}
- if(ST)G.to('#prog',{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
  const mm=G.matchMedia();
  /* حركة كاملة */
  mm.add('(prefers-reduced-motion: no-preference)',()=>{
@@ -720,6 +725,36 @@ if(G){
   return()=>{soft=false};
  });
 }
+/* خط أحمر واحد في القائمة: ينتقل إلى كلمة القسم الذي وصلت إليه.
+   الحافة الأمامية تسبق والخلفية تلحق، فيتمدّد الخط بين الكلمتين ثم ينكمش تحت الكلمة الجديدة. */
+(()=>{
+ const bar=document.querySelector('nav .links'),ind=$('ind');if(!bar||!ind)return;
+ const items=[...bar.querySelectorAll('a[href^="#"]')].map(a=>({a,sec:document.querySelector(a.getAttribute('href'))})).filter(o=>o.sec);
+ const calm=matchMedia('(prefers-reduced-motion: reduce)');
+ const E={l:0,r:0,o:0};let cur=-2;
+ const draw=()=>{ind.style.transform=`translateX(${E.l}px)`;ind.style.width=Math.max(0,E.r-E.l)+'px';ind.style.opacity=E.o};
+ const edges=a=>{const pad=Math.min(14,a.offsetWidth*.18);return[a.offsetLeft+pad,a.offsetLeft+a.offsetWidth-pad]};
+ const go=(i,instant)=>{
+  items.forEach((o,k)=>o.a.classList.toggle('on',k===i));
+  if(i<0){if(bar.scrollLeft&&scrollY<innerHeight){if(G&&!calm.matches)G.to(bar,{scrollLeft:0,duration:.7,ease:'power3.out',overwrite:true});else bar.scrollLeft=0}if(G&&!instant)G.to(E,{o:0,duration:.35,ease:'power2.out',onUpdate:draw});else{E.o=0;draw()}return}
+  const [l,r]=edges(items[i].a),fast=!G||instant||calm.matches;
+  if(fast||E.o===0){if(G)G.killTweensOf(E);E.l=l;E.r=r;draw();if(G&&!fast)G.to(E,{o:1,duration:.35,onUpdate:draw});else{E.o=1;draw()}}
+  else{const fwd=l>E.l;
+   G.to(E,{l,duration:fwd?.62:.34,ease:fwd?'power3.inOut':'expo.out',overwrite:'auto',onUpdate:draw});
+   G.to(E,{r,duration:fwd?.34:.62,ease:fwd?'expo.out':'power3.inOut',overwrite:'auto',onUpdate:draw});
+   G.to(E,{o:1,duration:.2,overwrite:'auto',onUpdate:draw})}
+  /* على الهاتف: القائمة تنزلق لتبقى الكلمة النشطة في الوسط */
+  const a=items[i].a,ar=a.getBoundingClientRect(),br=bar.getBoundingClientRect();
+  if(bar.scrollWidth>bar.clientWidth+2){const to=bar.scrollLeft+(ar.left+ar.width/2)-(br.left+br.width/2);if(G&&!calm.matches)G.to(bar,{scrollLeft:to,duration:.7,ease:'power3.out',overwrite:true});else bar.scrollLeft=to}
+ };
+ const check=()=>{const y=innerHeight*.38;let i=-1;
+  items.forEach((o,k)=>{const r=o.sec.getBoundingClientRect();if(r.top<=y&&r.bottom>y)i=k});
+  if(i!==cur){go(i,cur===-2);cur=i}};
+ addEventListener('scroll',check,{passive:true});
+ addEventListener('resize',()=>{if(cur>=0){const[l,r]=edges(items[cur].a);if(G)G.killTweensOf(E);E.l=l;E.r=r;draw()}},{passive:true});
+ if(document.fonts)document.fonts.ready.then(()=>{cur=-2;check()});
+ check();
+})();
 first=false;
 }
 </script>
