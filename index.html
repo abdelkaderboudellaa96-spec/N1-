@@ -123,6 +123,22 @@ input:focus,select:focus,textarea:focus{outline:none;background:var(--card);bord
 .seg input:focus-visible+span{outline:2.5px solid var(--y)}
 .reset{background:none;border:0;color:var(--mfg);font:500 15px var(--b);cursor:pointer;min-height:44px;padding:0;text-decoration:underline;text-underline-offset:5px}
 .reset:hover{color:var(--fg)}
+.fbtns{display:flex;flex-wrap:wrap;gap:4px 22px}
+input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--mfg) 70%,transparent);font-family:var(--b);font-size:15px}
+select:invalid{color:var(--mfg)}
+/* الحالة المحايدة: قبل أن يُدخل الزائر معلوماته */
+.rec .six{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0 20px}
+.rec .six div{background:rgb(255 255 255/.05);border-radius:14px;padding:10px 14px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.06)}
+.rec .six b{display:block;color:#fff;font:700 16px/1.5 var(--h)}
+.rec .six span{font-size:13px;color:#a9a9a3;line-height:1.5;display:block}
+@media(max-width:480px){.rec .six{grid-template-columns:minmax(0,1fr)}}
+.rec .need{display:flex;flex-direction:column;gap:6px;margin:0 0 18px;padding:0;list-style:none}
+.rec .need li{display:flex;gap:10px;align-items:center;color:#deded8}
+.rec .need i{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 2px rgb(255 255 255/.25)}
+.rec .need li.ok i{background:var(--y);box-shadow:none}
+.tx .rate{font:600 clamp(24px,2.6vw,30px)/1.3 var(--lat)}
+.tx .rule{font-size:14.5px;color:var(--mfg);display:grid;gap:4px}
+.neutral #keys{display:none}
 
 /* recommendation */
 .rec{position:sticky;top:96px;background:#111113;color:#f3f3f1;border-radius:24px;padding:clamp(22px,2.8vw,34px);box-shadow:var(--sh-lg),inset 0 0 0 1px rgb(255 255 255/.08);overflow:hidden;transform-style:preserve-3d;will-change:transform}
@@ -265,19 +281,19 @@ footer ol{padding-inline-start:20px;margin:8px 0 0;display:grid;gap:4px}
 <div class="grid">
 <form class="card spot rv" id="f" autocomplete="off" aria-label="أسئلة عن مشروعك">
 <fieldset><legend><span>1</span>نشاطك</legend>
-<div class="full"><label for="desc">صِف مشروعك في جملة</label><textarea id="desc"></textarea><span class="help">الأرقام المعبّأة مثال، غيّرها بأرقام مشروعك.</span></div>
-<div class="full"><label for="act">طبيعة النشاط</label><select id="act">
-<option value="services">خدمات</option><option value="digital">رقمي / عمل حر عن بُعد</option><option value="goods">تجارة (بيع سلع)</option><option value="production">إنتاج أو صناعة</option><option value="import">استيراد (مصغّر أو تجاري)</option><option value="craft">حِرفة أو صناعة تقليدية</option><option value="regulated">مهنة حرة منظّمة (طبيب، محامٍ، مهندس معتمد...)</option></select></div>
-<div><label for="partners">عدد الشركاء، بمن فيهم أنت</label><input id="partners" type="number" min="1" max="500" step="1" inputmode="numeric"></div>
+<div class="full"><label for="desc">صِف مشروعك في جملة</label><textarea id="desc" placeholder="مثال: مكتب تصميم وتسيير صفحات التواصل الاجتماعي"></textarea><span class="help">ما تكتبه يبقى محفوظاً في متصفحك فقط، حتى بعد تحديث الصفحة.</span></div>
+<div class="full"><label for="act">طبيعة النشاط</label><select id="act" required>
+<option value="" disabled selected>اختر طبيعة نشاطك</option><option value="services">خدمات</option><option value="digital">رقمي / عمل حر عن بُعد</option><option value="goods">تجارة (بيع سلع)</option><option value="production">إنتاج أو صناعة</option><option value="import">استيراد (مصغّر أو تجاري)</option><option value="craft">حِرفة أو صناعة تقليدية</option><option value="regulated">مهنة حرة منظّمة (طبيب، محامٍ، مهندس معتمد...)</option></select></div>
+<div><label for="partners">عدد الشركاء، بمن فيهم أنت</label><input id="partners" placeholder="1" type="number" min="1" max="500" step="1" inputmode="numeric"></div>
 <div><label for="label">وسم «مؤسسة ناشئة»</label><select id="label"><option value="no">ليس لدي</option><option value="yes">لدي الوسم</option></select></div>
 </fieldset>
 <fieldset><legend><span>2</span>أرقامك السنوية</legend>
-<div><label for="ca">رقم الأعمال المتوقع (دج)</label><input id="ca" type="number" min="0" step="10000" inputmode="numeric" aria-describedby="ca-t"><span class="help" id="ca-t"></span></div>
-<div><label for="exp">المصاريف دون الضرائب (دج)</label><input id="exp" type="number" min="0" step="10000" inputmode="numeric" aria-describedby="exp-t"><span class="help" id="exp-t">الكراء، السلع، الرواتب، التنقل</span></div>
-<div><label for="cap">رأس المال (دج)</label><input id="cap" type="number" min="0" step="10000" inputmode="numeric" aria-describedby="cap-t"><span class="help" id="cap-t"></span></div>
-<div><label for="rent">كراء محل عادي (دج / شهر)</label><input id="rent" type="number" min="0" step="1000" inputmode="numeric"><span class="help">للمقارنة مع التوطين</span></div>
-<div><label for="emp">عدد العمّال</label><input id="emp" type="number" min="0" step="1" inputmode="numeric"></div>
-<div><label for="sal">متوسط الأجر الشهري (دج)</label><input id="sal" type="number" min="0" step="1000" inputmode="numeric"></div>
+<div><label for="ca">رقم الأعمال المتوقع (دج)</label><input id="ca" placeholder="مثال: 3600000" type="number" min="0" step="10000" inputmode="numeric" aria-describedby="ca-t"><span class="help" id="ca-t"></span></div>
+<div><label for="exp">المصاريف دون الضرائب (دج)</label><input id="exp" placeholder="مثال: 1200000" type="number" min="0" step="10000" inputmode="numeric" aria-describedby="exp-t"><span class="help" id="exp-t">الكراء، السلع، الرواتب، التنقل</span></div>
+<div><label for="cap">رأس المال (دج)</label><input id="cap" placeholder="مثال: 200000" type="number" min="0" step="10000" inputmode="numeric" aria-describedby="cap-t"><span class="help" id="cap-t"></span></div>
+<div><label for="rent">كراء محل عادي (دج / شهر)</label><input id="rent" placeholder="مثال: 25000" type="number" min="0" step="1000" inputmode="numeric"><span class="help">للمقارنة مع التوطين</span></div>
+<div><label for="emp">عدد العمّال</label><input id="emp" placeholder="0" type="number" min="0" step="1" inputmode="numeric"></div>
+<div><label for="sal">متوسط الأجر الشهري (دج)</label><input id="sal" placeholder="مثال: 40000" type="number" min="0" step="1000" inputmode="numeric"></div>
 </fieldset>
 <fieldset><legend><span>3</span>وضعك</legend>
 <div class="full" role="radiogroup" aria-labelledby="l-risk"><label id="l-risk">حجم الاستثمار والمخاطرة</label><div class="seg">
@@ -287,7 +303,7 @@ footer ol{padding-inline-start:20px;margin:8px 0 0;display:grid;gap:4px}
 <div class="full" role="radiogroup" aria-labelledby="l-inv"><label id="l-inv">إدخال مستثمرين أو شركاء لاحقاً</label><div class="seg">
 <label><input type="radio" name="inv" value="no"><span>لا</span></label><label><input type="radio" name="inv" value="maybe"><span>ربما</span></label><label><input type="radio" name="inv" value="yes"><span>نعم</span></label></div></div>
 </fieldset>
-<button type="button" class="reset" id="reset">إعادة المثال</button>
+<div class="fbtns"><button type="button" class="reset" id="demo">املأ بمثال جاهز</button><button type="button" class="reset" id="reset">امسح وابدأ من جديد</button></div>
 </form>
 <aside class="rec spot" id="res" aria-live="polite" aria-label="التوصية"></aside>
 </div>
@@ -326,7 +342,7 @@ footer ol{padding-inline-start:20px;margin:8px 0 0;display:grid;gap:4px}
 <section class="band" id="tax"><div class="in">
 <div class="head"><div><div class="eyebrow"><i></i>للاطلاع · الضرائب السنوية</div><h2 id="tax-h" style="margin:0"></h2></div></div>
 <p class="lead" id="tax-lead" style="margin-top:-18px;margin-bottom:22px"></p>
-<div class="keys"><span><i class="c1"></i>الضريبة الرئيسية</span><span><i class="c2"></i>CASNOS</span><span><i class="c3"></i>الأرباح الموزّعة</span><span><i class="c4"></i>المحاسب</span></div>
+<div class="keys" id="keys"><span><i class="c1"></i>الضريبة الرئيسية</span><span><i class="c2"></i>CASNOS</span><span><i class="c3"></i>الأرباح الموزّعة</span><span><i class="c4"></i>المحاسب</span></div>
 <div class="taxes" id="taxes"></div>
 <div class="nope" id="nope"></div>
 <p class="srcl" id="tax-src"></p>
@@ -397,7 +413,10 @@ const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg
 const SEAL=`<svg class="seal ms" viewBox="0 0 200 120" aria-hidden="true"><use href="#milestone"/></svg>`;
 const STEPIC=['file','law','home','key'];
 const SAMPLE={desc:'مكتب تصميم جرافيك وتسيير صفحات التواصل الاجتماعي للمحلات في الأغواط',act:'services',partners:1,label:'no',ca:3600000,exp:1200000,cap:200000,emp:0,sal:40000,rent:25000,risk:'small',cli:'people',inv:'no'};
-const KEY='n1-legal-form-v1';
+const KEY='n1-legal-form-v2';
+const EMPTY={desc:'',act:'',partners:'',label:'no',ca:'',exp:'',cap:'',emp:'',sal:'',rent:'',risk:'',cli:'',inv:''};
+const DEF={risk:'small',cli:'people',inv:'no'};
+let touched=false;
 const $=id=>document.getElementById(id);
 const num=n=>Math.round(n).toLocaleString('fr-FR').replace(/ | /g,',');
 const fmt=n=>num(n)+' دج';
@@ -406,8 +425,9 @@ const short=n=>n>=1e6?(n/1e6).toLocaleString('fr-FR',{maximumFractionDigits:2})+
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const fields=['desc','act','partners','label','ca','exp','cap','emp','sal','rent'],radios=['risk','cli','inv'];
-function put(v){fields.forEach(k=>$(k).value=v[k]);radios.forEach(k=>{const r=document.querySelector(`input[name=${k}][value=${v[k]}]`);if(r)r.checked=true})}
-function get(){const v={};fields.forEach(k=>v[k]=$(k).value);radios.forEach(k=>v[k]=(document.querySelector(`input[name=${k}]:checked`)||{}).value||SAMPLE[k]);
+function put(v){fields.forEach(k=>$(k).value=v[k]??'');radios.forEach(k=>{document.querySelectorAll(`input[name=${k}]`).forEach(r=>r.checked=r.value===v[k])})}
+function raw(){const v={};fields.forEach(k=>v[k]=$(k).value);radios.forEach(k=>v[k]=(document.querySelector(`input[name=${k}]:checked`)||{}).value||'');return v}
+function get(){const v={};fields.forEach(k=>v[k]=$(k).value);radios.forEach(k=>v[k]=(document.querySelector(`input[name=${k}]:checked`)||{}).value||DEF[k]);
  ['partners','ca','exp','cap','emp','sal','rent'].forEach(k=>v[k]=Math.max(0,+v[k]||0));v.partners=Math.max(1,Math.round(v.partners));return v}
 
 function irg(x){let t=0,lo=0;for(const[hi,r]of C.irg){if(x>lo)t+=(Math.min(x,hi)-lo)*r;lo=hi}return t}
@@ -463,10 +483,47 @@ const ORDER=['ae','pp','eurl','sarl','spa','spas'];
 const G=window.gsap,ST=window.ScrollTrigger;
 let full=false,soft=false,prevMain,first=true;
 
-function render(){
+/* الحالة المحايدة: معلومات عامة صحيحة لكل زائر، إلى أن يختار نشاطه ويُدخل رقم أعماله */
+const RULE={ae:['0.5%','من رقم الأعمال، بحد أدنى 10,000 دج','CASNOS: ‏24,000 دج في السنة','سقف رقم الأعمال: 5 ملايين دج'],
+ pp:['5% – 12%','IFU من رقم الأعمال: 5% للسلع، 12% للخدمات','CASNOS: ‏15% من الدخل، حد أدنى 43,200 دج','فوق 8 ملايين دج: النظام الحقيقي'],
+ eurl:['19% – 26%','IBS من الربح: 19% للإنتاج، 26% لباقي الأنشطة','10% على الأرباح الموزّعة','محاسب إلزامي'],
+ sarl:['19% – 26%','IBS من الربح: 19% للإنتاج، 26% لباقي الأنشطة','10% على الأرباح الموزّعة','من 2 إلى 50 شريكاً'],
+ spa:['19% – 26%','IBS من الربح: 19% للإنتاج، 26% لباقي الأنشطة','7 مساهمين ورأس مال مليون دج على الأقل','محافظ حسابات'],
+ spas:['0%','إعفاء من IBS لمدة 4 سنوات','تتطلّب وسم «مؤسسة ناشئة»','مساهم واحد يكفي']};
+const GENERIC=['حدّد الشكل القانوني بالأداة أعلاه أو مع خبيرنا القانوني','احجز عنواناً للمقر: كراء أو توطين، وسجّل العقد عند الموثّق','للشركات: حرّر القانون الأساسي عند الموثّق، ثم افتح السجل التجاري لدى CNRC','سجّل في مصلحة الضرائب وفي CASNOS، وافتح حساباً بنكياً'];
+function neutral(w){
+ document.body.classList.add('neutral');prevMain=null;
+ try{localStorage.removeItem('n1-legal-form-result')}catch(e){}
+ $('res').innerHTML=`<div class="k"><i></i>التوصية</div><div class="form" style="font-size:clamp(30px,3.6vw,42px)">ستة أشكال قانونية، أيّها لك؟</div>
+  <p class="sub">أجب عن الأسئلة، وتظهر هنا التوصية بأرقام مشروعك أنت.</p>
+  <ul class="need"><li class="${w.act?'ok':''}"><i></i>طبيعة النشاط</li><li class="${w.ca>0?'ok':''}"><i></i>رقم الأعمال المتوقع</li></ul>
+  <div class="six">${ORDER.map(f=>`<div><b>${F[f].n}</b><span>${F[f].s}</span></div>`).join('')}</div>
+  <div class="ctarow"><button type="button" class="btn" id="demo2">جرّب بمثال جاهز <span class="arr">←</span></button></div>`;
+ $('demo2').onclick=()=>$('demo').click();
+ $('tax-h').textContent='كيف تُحسب الضرائب في كل شكل قانوني';
+ $('tax-lead').textContent='هذه النسب العامة لسنة 2026. أدخل أرقام مشروعك في الأداة لترى المبالغ الخاصة بك.';
+ $('taxes').innerHTML=ORDER.map(f=>`<article class="card spot tx rv"><div class="top"><h3>${F[f].n}</h3></div><div class="rate">${RULE[f][0]}</div><div class="rule">${RULE[f].slice(1).map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+ $('nope').innerHTML='';
+ $('tax-src').textContent=`المصدر: ${C.law}؛ مرسوم CASNOS ‏26-257.`;
+ const rent=25000,ln=[rent*12+C.lease.notary[0],rent*12+C.lease.notary[1]],l1=C.n1.month*12+C.n1.notary,sv=[ln[0]-l1,ln[1]-l1];
+ $('cost-h').textContent=`التوطين في N1 يوفّر عليك حتى ${short(sv[0])} في السنة الأولى`;
+ $('price').innerHTML=`<div class="card spot plan rv"><h3>${ic('store')}محل عادي</h3><div class="amt">${rng(ln)}</div><div class="per">في السنة الأولى، بكراء متوسط في الأغواط</div>
+  <ul><li><span>الكراء: ${fmt(rent)} × 12</span><em>${fmt(rent*12)}</em></li><li><span>تسجيل العقد عند الموثّق</span><em>${rng(C.lease.notary)}</em></li></ul></div>
+  <div class="card spot plan hi rv"><span class="tag">الأوفر</span><h3>${ic('home')}التوطين في N1 Co-work Space</h3><div class="amt">${fmt(l1)}</div><div class="per">في السنة الأولى، أي ${fmt(C.n1.month)} شهرياً</div>
+  <ul><li><span>التوطين: ${fmt(C.n1.month)} × 12</span><em>${fmt(C.n1.month*12)}</em></li><li><span>تسجيل العقد عند الموثّق</span><em>${fmt(C.n1.notary)}</em></li><li><span>عنوان رسمي صالح لفتح السجل التجاري</span>${ic('check')}</li></ul></div>`;
+ $('saving').innerHTML=`<span>توفّر في السنة الأولى</span><b>${rng(sv)}</b>`;
+ $('fees').innerHTML=ORDER.map(f=>{const n=C.notary[f],c=C.cnrc[f];return `<div class="card spot fee"><h3>${F[f].n}</h3><b>${rng(setup(f))}</b><small>الموثّق<span>${n?rng(n):'لا يلزم'}</span></small><small>CNRC<span>${c?rng(c):'مجاني'}</span></small></div>`}).join('');
+ $('steps-h').textContent='الخطوات العامة للتأسيس';
+ $('tl').innerHTML='<i class="fill" id="fill" aria-hidden="true"></i>'+GENERIC.map((x,i)=>`<li><span class="dot">${i+1}</span><div class="card spot">${x}</div></li>`).join('');
+}
+function render(e){
+ if(e&&e.type)touched=true;
+ const w=raw();
+ if(touched)try{localStorage.setItem(KEY,JSON.stringify(w))}catch(err){}
  const v=get();
- try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}
  $('ca-t').textContent=short(v.ca);$('cap-t').textContent=short(v.cap);
+ if(!w.act||!(v.ca>0)){neutral({act:w.act,ca:v.ca});return}
+ document.body.classList.remove('neutral');
  const r=pick(v);
  try{localStorage.setItem('n1-legal-form-result',JSON.stringify({key:r.main,form:r.main?F[r.main].n:null,activity:$('act').selectedOptions[0]?.text,partners:v.partners,ca:v.ca,tax:r.main?taxes(r.main,v).total:null}))}catch(e){}
  if(!r.main)$('res').innerHTML=`<div class="k"><i></i>التوصية</div><div class="form" style="font-size:clamp(32px,4vw,46px)">لا توصية آلية</div><p class="sub">${r.why[0]}</p><div class="warn">${ic('warn')}<span>${r.warn}</span></div>`;
@@ -536,7 +593,7 @@ function animate(r,v){
 /* المشهد: الطريق الوطني رقم 1 خلفيةً للصفحة كلها. يتقدّم مع التمرير ويعود معه */
 const cv=$('bg'),c=cv.getContext('2d');
 const S={p:0,h:0,intro:0,cam:0};
-const WD={T:70,TH:30,M:150,HW:4,CH:1.7,SP:10,FIRST:15};
+const WD={T:70,TH:30,M:150,HW:4,CH:1.7,SP:10,FIRST:15,RB:152};
 let VW=0,VH=0,DPR=1,SKY=null,RIDGE=null;const V={};
 const lerp=(a,b,t)=>a+(b-a)*t,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
@@ -547,7 +604,10 @@ function caches(){frame();const hy=V.hy;
   x.fillStyle=g;x.fillRect(0,0,VW,hy+2);x.fillStyle='#fff';
   for(let i=0;i<160;i++){const sy=rnd(i+500)*hy*.55;x.globalAlpha=(.25+rnd(i+77)*.65)*(1-sy/(hy*.6));x.beginPath();x.arc(rnd(i)*VW,sy,rnd(i+900)*1.1+.3,0,7);x.fill()}});
  RIDGE=layer(x=>{const r=(amp,col,sd,off)=>{x.fillStyle=col;x.beginPath();x.moveTo(-10,hy+1);for(let X=-10;X<=VW+20;X+=16){const n=Math.sin(X*.0035+sd)*.5+Math.sin(X*.011+sd*2)*.3+Math.sin(X*.029+sd*3)*.2;x.lineTo(X,hy-off-(n*.5+.5)*amp)}x.lineTo(VW+20,hy+1);x.closePath();x.fill()};
-  r(VH*.075,'#4a2346',1.3,3);r(VH*.045,'#2a1530',4.1,0)});
+  r(VH*.075,'#4a2346',1.3,3);r(VH*.045,'#2a1530',4.1,0);
+  /* أفق المدينة البعيد بنوافذ صغيرة مضيئة */
+  let X=-10,i=0;while(X<VW+10){const w=8+rnd(i+300)*26,h=VH*(.012+rnd(i+600)*.05);x.fillStyle=i%3?'#1d1626':'#241b2e';x.fillRect(X,hy-h,w,h+1);
+   x.fillStyle='rgba(255,214,150,.75)';for(let k=0;k<h/5;k++)if(rnd(i*13+k)>.7)x.fillRect(X+2+rnd(i*7+k)*(w-4),hy-h+3+k*4.5,1.4,1.4);X+=w+rnd(i+900)*6;i++}});
 }
 function size(){DPR=Math.min(devicePixelRatio||1,2);VW=innerWidth;VH=innerHeight;cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);caches();paint()}
 
@@ -558,24 +618,32 @@ function paint(){if(!VW)return;frame();const{cx,hy,F}=V,s=WD.TH*S.h+WD.T*S.p+S.i
  const sr=VH*.075,sg=c.createRadialGradient(cx,hy,0,cx,hy,VH*.42);sg.addColorStop(0,'rgba(255,140,90,.75)');sg.addColorStop(.25,'rgba(235,90,60,.3)');sg.addColorStop(1,'rgba(245,120,40,0)');
  c.fillStyle=sg;c.fillRect(cx-VH*.42,hy-VH*.42,VH*.84,VH*.42);c.fillStyle='#ff7a45';c.beginPath();c.arc(cx,hy+sr*.15,sr,Math.PI,0);c.fill();
  c.drawImage(RIDGE,0,0,VW,VH);
- const gg=c.createLinearGradient(0,hy,0,VH);gg.addColorStop(0,'#6b3a22');gg.addColorStop(.12,'#3d2416');gg.addColorStop(1,'#110b08');c.fillStyle=gg;c.fillRect(0,hy,VW,VH-hy);
+ const gg=c.createLinearGradient(0,hy,0,VH);gg.addColorStop(0,'#4a3a3c');gg.addColorStop(.12,'#2a2429');gg.addColorStop(1,'#121115');c.fillStyle=gg;c.fillRect(0,hy,VW,VH-hy);
  const P=(X,Y,Z)=>{const k=F/Z;return[cx+(X-S.cam)*k,hy+(WD.CH-Y)*k,k]};
  const quad=(x1,x2,z1,z2)=>{const a=P(x1,0,z1),b=P(x2,0,z1),d=P(x2,0,z2),e=P(x1,0,z2);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.lineTo(d[0],d[1]);c.lineTo(e[0],e[1]);c.closePath();c.fill()};
  /* الطريق */
  const ag=c.createLinearGradient(0,hy,0,VH);ag.addColorStop(0,'#3a2c2a');ag.addColorStop(.1,'#1d1c21');ag.addColorStop(1,'#2a2a30');
- c.fillStyle='rgba(120,80,50,.35)';quad(-HW-1.6,HW+1.6,.9,900);
+ /* الأرصفة */
+ c.fillStyle='#5d5652';quad(-HW-3,-HW,.9,900);quad(HW,HW+3,.9,900);
  c.fillStyle=ag;quad(-HW,HW,.9,900);
  c.fillStyle='#ece6d6';quad(-HW+.12,-HW+.3,.9,900);quad(HW-.3,HW-.12,.9,900);
- c.fillStyle='#ece6d6';for(let n=Math.floor(s/6);n*6-s<400;n++){const z1=n*6-s,z2=z1+3;if(z2<.9)continue;quad(-.1,.1,Math.max(z1,.9),z2)}
+ /* حواف الرصيف بالأحمر والأبيض، كما في شوارع الأغواط */
+ for(let n=Math.floor(s/1.6);n*1.6-s<160;n++){const z1=n*1.6-s;if(z1+1.6<.9)continue;c.fillStyle=n%2?'#d8d2c6':'#b3262b';const a=Math.max(z1,.9),b=z1+1.6;quad(-HW-.25,-HW,a,b);quad(HW,HW+.25,a,b)}
+ c.fillStyle='#ece6d6';for(let n=Math.floor(s/6);n*6-s<400;n++){const z1=n*6-s,z2=z1+3;if(z2<.9||Math.abs(n*6+1.5-WD.RB)<12)continue;quad(-.1,.1,Math.max(z1,.9),z2)}
+ roundGround(P,WD.RB-s);
  const rg=c.createRadialGradient(cx,hy,0,cx,hy,VH*.3);rg.addColorStop(0,'rgba(255,120,80,.35)');rg.addColorStop(1,'rgba(255,120,80,0)');c.fillStyle=rg;c.fillRect(cx-VH*.3,hy,VH*.6,VH*.3);
  /* الأجسام: من الأبعد إلى الأقرب */
  const O=[];
- for(let n=Math.max(0,Math.floor((s-WD.FIRST)/WD.SP));;n++){const z=WD.FIRST+n*WD.SP-s;if(z>230)break;if(z>1)O.push([z,0,405+n])}
+ for(let n=Math.max(0,Math.floor((s-WD.FIRST)/WD.SP));;n++){const z=WD.FIRST+n*WD.SP-s;if(z>230)break;if(z>1&&Math.abs(WD.FIRST+n*WD.SP-WD.RB)>11)O.push([z,0,405+n])}
+ /* مبانٍ وأشجار على جانبي الطريق، تتوقف عند الدوّار والمعالم الثلاثة */
+ for(const sd of[-1,1])for(let n=Math.max(0,Math.floor((s-20)/9));;n++){const zw=n*9+(sd>0?4:0)+6,z=zw-s;if(z>240)break;if(z<-8)continue;
+  const open=zw>WD.RB-62&&zw<WD.RB+26;if(!open)O.push([z+.01,7,sd*100+n]);if(zw<WD.RB-20&&rnd(n*3+sd*7)>(open?.6:.45))O.push([z-1.2,8,sd*100+n])}
+ O.push([WD.RB-s,9]);
   O.push([WD.M-s,2],[WD.M+5-s,3],[WD.M-3-s,6],[WD.M-12-s,4]);
  const cz=190-((now*24)%190);O.push([cz,5]);
  O.sort((a,b)=>b[0]-a[0]);
  for(const o of O){const z=o[0];if(z<.95)continue;c.globalAlpha=1;
-  if(o[1]===0)stone(P,z,o[2]);else if(o[1]===1)post(P,z,o[2]);else if(o[1]===2)mosque(P,z);else if(o[1]===3)office(P,z);else if(o[1]===4)gantry(P,z);else if(o[1]===6)univ(P,z);else car(P,z)}
+  if(o[1]===0)stone(P,z,o[2]);else if(o[1]===1)post(P,z,o[2]);else if(o[1]===2)mosque(P,z);else if(o[1]===3)office(P,z);else if(o[1]===4)gantry(P,z);else if(o[1]===6)univ(P,z);else if(o[1]===7)block(P,z,o[2]);else if(o[1]===8)tree(P,z,o[2]);else if(o[1]===9)island(P,z);else car(P,z)}
  c.globalAlpha=1;
 }
 function stone(P,z,num){const[x,y,k]=P(-WD.HW-1.2,0,z),w=1*k,b=1.1*k;if(w<2)return;
@@ -631,6 +699,7 @@ function mosque(P,z){if(z<2)return;const o=U(P,-WD.HW-19,z),k=o.k;if(k<.4)return
  c.fillStyle=W;R(o,-5.2,0,5.2,8.6);c.fillStyle=Wd;R(o,-5.4,8.3,5.4,8.8);
  c.fillStyle='rgba(255,196,87,.18)';R(o,-4.9,.1,4.9,8.2);
  for(let i=0;i<3;i++)GA(o,-4.5+i*3.1,0,-2.3+i*3.1,7.2,.22);
+ if(k>2.2){c.fillStyle='#3b2a1a';R(o,-2.7,7.45,2.7,8.4);c.fillStyle='#ffc457';c.textAlign='center';c.textBaseline='middle';c.direction='rtl';c.font=`700 ${.66*k}px Tajawal,Tahoma,sans-serif`;c.fillText('جامع الأغواط',o.x,o.y-7.95*k);c.direction='ltr'}
  /* الأسطوانة بنوافذها ثم القبّة الذهبية المشبّكة */
  c.fillStyle='#5a4630';R(o,-4.2,9.6,4.2,11.6);c.fillStyle='#ffc457';R(o,-4.4,11.4,4.4,11.8);
  c.fillStyle='#ffdf8e';for(let i=0;i<9;i++)PA(o,-3.7+i*.85,9.9,-3.3+i*.85,11.1);
@@ -645,6 +714,46 @@ function mosque(P,z){if(z<2)return;const o=U(P,-WD.HW-19,z),k=o.k;if(k<.4)return
  c.strokeStyle='#ffc457';c.lineWidth=Math.max(1,.14*k);c.beginPath();c.arc(dx,o.y-17.9*k,.38*k,-Math.PI*.35,Math.PI*1.35);c.stroke();
  /* أعمدة الإنارة الخضراء أمام المسجد */
  lamp(o,-10.5,4.6);lamp(o,-.2,4.6);lamp(o,10.2,4.6)}
+/* عمارات المدينة: واجهة أمامية وواجهة جانبية مطلّة على الطريق، بنوافذ مضيئة هنا وهناك */
+const PAL=[['#6e6258','#574d45'],['#7c6d5c','#5f5347'],['#5c5866','#47444f'],['#837766','#655a4d'],['#6a5c50','#524840']];
+function block(P,z,id){const sd=id<0?-1:1,n=Math.abs(id)%100,r1=rnd(n*5+sd*3),r2=rnd(n*9+sd*11),r3=rnd(n*2+sd*17);
+ const xi=sd*(WD.HW+4.8+r1*2.4),wd=6+r2*6,xo=xi+sd*wd,d=4.5+r3*3.5,h=4+Math.floor(rnd(n*4+sd*5)*4)*2.8,z2=z+d;if(z2<1.1||z>240)return;
+ const za=Math.max(z,1.1),pal=PAL[Math.floor(r2*PAL.length)];c.globalAlpha=cl((240-z)/60,0,1);
+ const q=(pts,col)=>{c.fillStyle=col;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill()};
+ /* الواجهة الجانبية (نحو الطريق) */
+ q([P(xi,0,za),P(xi,h,za),P(xi,h,z2),P(xi,0,z2)],pal[1]);
+ const fl=Math.floor(h/2.8),wn=Math.floor(d/1.6);
+ if(P(0,0,za)[2]>1.2)for(let f=0;f<fl;f++)for(let w=0;w<wn;w++){const zz1=z+.5+w*1.6,zz2=zz1+.8;if(zz1<1.1)continue;const lit=rnd(n*31+f*7+w+sd*5)>.55;
+  q([P(xi,1+f*2.8,zz1),P(xi,2.4+f*2.8,zz1),P(xi,2.4+f*2.8,zz2),P(xi,1+f*2.8,zz2)],lit?'#ffd99a':'#2c2a31')}
+ /* الواجهة الأمامية */
+ if(z>1.1){const a=P(Math.min(xi,xo),h,z),b=P(Math.max(xi,xo),0,z),k=a[2];c.fillStyle=pal[0];c.fillRect(a[0],a[1],b[0]-a[0],b[1]-a[1]);
+  c.fillStyle='rgba(0,0,0,.25)';c.fillRect(a[0],a[1],b[0]-a[0],.35*k);
+  if(k>.9){const cols=Math.max(1,Math.floor(wd/1.7));for(let f=0;f<fl;f++)for(let w=0;w<cols;w++){const lit=rnd(n*17+f*5+w*3+sd)>.5;c.fillStyle=lit?'#ffe0a8':'#2c2a31';
+   const wx=Math.min(xi,xo)+.6+w*(wd-.6)/cols;const p1=P(wx,2.4+f*2.8,z);c.fillRect(p1[0],p1[1],.75*k,1.3*k)}
+   /* دكان مضيء في الطابق الأرضي */
+   if(rnd(n*41+sd)>.4){const p1=P(Math.min(xi,xo)+.5,0,z);c.fillStyle='rgba(255,236,200,.85)';c.fillRect(p1[0],p1[1]-1.1*k,(wd-1)*k,1.1*k);c.fillStyle=rnd(n+sd*3)>.5?'#e30613':'#2f7a66';c.fillRect(p1[0],p1[1]-1.55*k,(wd-1)*k,.4*k)}}}
+ c.globalAlpha=1}
+/* أشجار على الرصيف */
+function tree(P,z,id){if(z<1.3||z>230)return;const sd=id<0?-1:1,n=Math.abs(id)%100,[x,y,k]=P(sd*(WD.HW+1.9),0,z),r=(.9+rnd(n*7+sd)*.4)*k;if(r<1)return;
+ c.globalAlpha=cl((230-z)/60,0,1);c.fillStyle='#3a2a1e';c.fillRect(x-.09*k,y-1.4*k,.18*k,1.4*k);
+ const g=c.createRadialGradient(x-r*.3,y-1.4*k-r*1.1,r*.1,x,y-1.4*k-r*.8,r*1.2);g.addColorStop(0,'#4f8a4a');g.addColorStop(1,'#1f3d24');c.fillStyle=g;
+ c.beginPath();c.arc(x,y-1.4*k-r*.8,r,0,7);c.arc(x-r*.55,y-1.4*k-r*.5,r*.7,0,7);c.arc(x+r*.55,y-1.4*k-r*.55,r*.7,0,7);c.fill();c.globalAlpha=1}
+/* الدوّار (rond-point) بين المعالم الثلاثة */
+function ring(P,zc,r,cam){c.beginPath();for(let i=0;i<=40;i++){const t=i/40*Math.PI*2,p=P(Math.cos(t)*r,0,zc+Math.sin(t)*r);i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])}c.closePath()}
+function roundGround(P,zc){if(zc-11<1||zc>320)return;
+ c.fillStyle='#232228';ring(P,zc,10.5);c.fill();
+ c.fillStyle='#ece6d6';ring(P,zc,8.9);c.fill();c.fillStyle='#232228';ring(P,zc,8.7);c.fill();
+ for(let i=0;i<24;i++){const t1=i/24*Math.PI*2,t2=(i+1)/24*Math.PI*2;c.fillStyle=i%2?'#d8d2c6':'#b3262b';c.beginPath();
+  for(const[t,r]of[[t1,5.6],[t2,5.6],[t2,5.25],[t1,5.25]]){const p=P(Math.cos(t)*r,0,zc+Math.sin(t)*r);c.lineTo(p[0],p[1])}c.closePath();c.fill()}
+ c.fillStyle='#2f5a2e';ring(P,zc,5.25);c.fill()}
+function palm(o,dx,dz,h,P,zc){const[x,y,k]=P(dx,0,zc+dz);c.strokeStyle='#6b4f34';c.lineWidth=Math.max(1,.22*k);c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+.4*k,y-h*.5*k,x+.15*k,y-h*k);c.stroke();
+ c.strokeStyle='#3f7d3a';c.lineWidth=Math.max(1,.2*k);for(let i=0;i<7;i++){const a=-Math.PI*.95+i*Math.PI*.95/3;c.beginPath();c.moveTo(x+.15*k,y-h*k);c.quadraticCurveTo(x+.15*k+Math.cos(a)*1.4*k,y-h*k+Math.sin(a)*1.2*k-.5*k,x+.15*k+Math.cos(a)*2.3*k,y-h*k+Math.sin(a)*1.4*k+.6*k);c.stroke()}}
+function island(P,z){if(z-6<1)return;const k=P(0,0,z)[2];if(k<.5)return;
+ /* نافورة صغيرة ونخيل */
+ palm(null,-2.4,2,6.2,P,z);palm(null,2.6,1.5,5.4,P,z);
+ const[x,y]=P(0,0,z-1);c.fillStyle='#d8d2c6';c.beginPath();c.ellipse(x,y,2*k,.5*k,0,0,7);c.fill();c.fillStyle='#6fb6d6';c.beginPath();c.ellipse(x,y-.1*k,1.7*k,.38*k,0,0,7);c.fill();
+ const g=c.createLinearGradient(0,y-2.2*k,0,y);g.addColorStop(0,'rgba(220,245,255,0)');g.addColorStop(1,'rgba(220,245,255,.8)');c.fillStyle=g;c.beginPath();c.moveTo(x-.12*k,y);c.quadraticCurveTo(x,y-3*k,x+.12*k,y);c.fill();
+ palm(null,-.6,-3.2,4.8,P,z)}
 /* جامعة الأغواط: بين مبنى N1 والطريق */
 function univ(P,z){if(z<2)return;const o=U(P,WD.HW+11,z),k=o.k;if(k<.4)return;
  glow(o,0,13);
@@ -705,10 +814,11 @@ $('src').innerHTML=[
  'رسوم الموثّق وCNRC والتوطين: أسعار مطبّقة محلياً في الأغواط.'
 ].map(x=>`<li>${x}</li>`).join('');
 
-let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-put(Object.assign({},SAMPLE,saved||{}));
+let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY));localStorage.removeItem('n1-legal-form-v1')}catch(e){}
+if(saved){touched=true;put(Object.assign({},EMPTY,saved))}else put(EMPTY);
 $('f').addEventListener('input',render);$('f').addEventListener('change',render);
-$('reset').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}put(SAMPLE);render()});
+$('reset').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}touched=false;put(EMPTY);render()});
+$('demo').addEventListener('click',()=>{touched=true;put(SAMPLE);render()});
 render();size();if(document.fonts)document.fonts.ready.then(paint);
 
 /* Lenis + GSAP + ScrollTrigger (حسب مهارة Lenis: محرّك واحد) */
