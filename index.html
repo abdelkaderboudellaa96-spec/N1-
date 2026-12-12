@@ -668,6 +668,7 @@ function animate(r,v){
 /* المشهد: الطريق الوطني رقم 1 خلفيةً للصفحة كلها. يتقدّم مع التمرير ويعود معه */
 const cv=$('bg'),c=cv.getContext('2d');
 const S={p:0,h:0,intro:0,cam:0};
+let NZ=.56;
 const WD={T:70,TH:30,M:150,HW:4,CH:1.7,SP:10,FIRST:15,RB:152};
 let VW=0,VH=0,DPR=1,SKY=null,RIDGE=null;const V={};
 const lerp=(a,b,t)=>a+(b-a)*t,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -697,8 +698,8 @@ function paint(){if(!VW)return;frame();const{cx,hy,F}=V,s=WD.TH*S.h+WD.T*S.p+S.i
  c.drawImage(RIDGE,0,0,VW,VH);
  const gg=c.createLinearGradient(0,hy,0,VH);gg.addColorStop(0,'#d9cbb2');gg.addColorStop(.15,'#cbb99c');gg.addColorStop(1,'#b5a183');c.fillStyle=gg;c.fillRect(0,hy,VW,VH-hy);
  /* الكاميرا: تبدأ مرتفعة وبعيدة كأنها الصورة الأخيرة من فوق، تنزل إلى الطريق مع التمرير، ثم ترتفع عند الدوّار */
- const sm=t=>t*t*(3-2*t),up=sm(cl((S.p-.7)/.3,0,1)),top=1-sm(cl(S.h*1.15,0,1)),ch=WD.CH+up*8+top*7.5,Fz=F*(1-.2*top);
- const P=(X,Y,Z)=>{const k=Fz/Z;return[cx+(X-S.cam)*k,hy+(ch-Y)*k,k]};
+ const sm=t=>t*t*(3-2*t),up=sm(cl((S.p-.7)/.3,0,1)),top=1-sm(cl(S.h*1.15,0,1)),nar=cl((920-VW)/520,0,1),ch=WD.CH+up*(8+nar*3)+top*7.5,Fz=F*(1-.2*top)*(1-up*nar*NZ);
+ const sh=up*nar*3.5,hz=hy,P=(X,Y,Z)=>{const k=Fz/Z;return[cx+(X-S.cam-sh)*k,hz+(ch-Y)*k,k]};
  const quad=(x1,x2,z1,z2)=>{const a=P(x1,0,z1),b=P(x2,0,z1),d=P(x2,0,z2),e=P(x1,0,z2);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.lineTo(d[0],d[1]);c.lineTo(e[0],e[1]);c.closePath();c.fill()};
  /* الطريق */
  const ag=c.createLinearGradient(0,hy,0,VH);ag.addColorStop(0,'#8c8a8c');ag.addColorStop(.1,'#6b6a6f');ag.addColorStop(1,'#56565c');
