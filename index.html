@@ -571,11 +571,11 @@ function paint(){if(!VW)return;frame();const{cx,hy,F}=V,s=WD.TH*S.h+WD.T*S.p+S.i
  /* الأجسام: من الأبعد إلى الأقرب */
  const O=[];
  for(let n=Math.max(0,Math.floor((s-WD.FIRST)/WD.SP));;n++){const z=WD.FIRST+n*WD.SP-s;if(z>230)break;if(z>1)O.push([z,0,405+n])}
-  O.push([WD.M-s,2],[WD.M-s,3],[WD.M-12-s,4]);
+  O.push([WD.M-s,2],[WD.M+5-s,3],[WD.M-3-s,6],[WD.M-12-s,4]);
  const cz=190-((now*24)%190);O.push([cz,5]);
  O.sort((a,b)=>b[0]-a[0]);
  for(const o of O){const z=o[0];if(z<.95)continue;c.globalAlpha=1;
-  if(o[1]===0)stone(P,z,o[2]);else if(o[1]===1)post(P,z,o[2]);else if(o[1]===2)mosque(P,z);else if(o[1]===3)office(P,z);else if(o[1]===4)gantry(P,z);else car(P,z)}
+  if(o[1]===0)stone(P,z,o[2]);else if(o[1]===1)post(P,z,o[2]);else if(o[1]===2)mosque(P,z);else if(o[1]===3)office(P,z);else if(o[1]===4)gantry(P,z);else if(o[1]===6)univ(P,z);else car(P,z)}
  c.globalAlpha=1;
 }
 function stone(P,z,num){const[x,y,k]=P(-WD.HW-1.2,0,z),w=1*k,b=1.1*k;if(w<2)return;
@@ -601,28 +601,66 @@ const A=(o,x1,y1,x2,y2)=>{const r=(x2-x1)/2,k=o.k;c.beginPath();c.moveTo(o.x+x1*
 const D=(o,dx,by,rx,ry)=>{c.beginPath();c.ellipse(o.x+dx*o.k,o.y-by*o.k,rx*o.k,ry*o.k,0,Math.PI,0);c.closePath();c.fill()};
 const moon=(o,dx,yy,r)=>{c.strokeStyle='#efe6d2';c.lineWidth=Math.max(1,r*.35*o.k);c.beginPath();c.arc(o.x+dx*o.k,o.y-yy*o.k,r*o.k,-Math.PI*.35,Math.PI*1.35);c.stroke()};
 function glow(o,dx,w){const g=c.createRadialGradient(o.x+dx*o.k,o.y,0,o.x+dx*o.k,o.y,w*o.k);g.addColorStop(0,'rgba(255,150,110,.28)');g.addColorStop(1,'rgba(255,150,110,0)');c.fillStyle=g;c.fillRect(o.x+(dx-w)*o.k,o.y-w*.25*o.k,w*2*o.k,w*.5*o.k)}
-/* المسجد: على يسار الطريق */
-function mosque(P,z){if(z<2)return;const o=U(P,-WD.HW-17,z);if(o.k<.4)return;
- glow(o,0,16);
- c.fillStyle='#e7dcc4';R(o,-13,0,9,7.2);
- c.fillStyle='#cdbfa3';R(o,4,0,9,7.2);
- c.fillStyle='#e7dcc4';for(let x=-13;x<9;x+=1.5)R(o,x,7.2,x+.75,7.9);
- c.fillStyle='#ffe6c2';for(let i=0;i<7;i++)A(o,-12.2+i*3,0,-10.2+i*3,3.6);
- c.fillStyle='#f7cfa3';for(let i=0;i<7;i++)A(o,-11.6+i*3,4.6,-10.8+i*3,6.3);
- c.fillStyle='#d9ccb0';R(o,-5,7.2,1.6,8.8);
- c.fillStyle='#2f7a66';D(o,-1.7,8.8,3.7,4.4);c.fillStyle='#3f9a80';D(o,-2.6,8.8,1.6,3.6);
- c.fillStyle='#2f7a66';D(o,-9,7.2,1.7,1.9);D(o,5.6,7.2,1.7,1.9);
- c.strokeStyle='#e7dcc4';c.lineWidth=Math.max(1,.18*o.k);c.beginPath();c.moveTo(o.x-1.7*o.k,o.y-13.2*o.k);c.lineTo(o.x-1.7*o.k,o.y-14.4*o.k);c.stroke();moon(o,-1.7,14.9,.45);
- /* المئذنة المربّعة */
- c.fillStyle='#ece3cd';R(o,9.6,0,12.8,22);c.fillStyle='#cfc2a6';R(o,11.6,0,12.8,22);
- c.fillStyle='#ffe6c2';for(let j=0;j<4;j++)A(o,10.6,4+j*4.4,11.8,6.2+j*4.4);
- c.fillStyle='#d9ccb0';R(o,9.2,21.6,13.2,22.4);
- c.fillStyle='#ece3cd';for(let x=9.3;x<13;x+=1)R(o,x,22.4,x+.5,23);
- c.fillStyle='#ece3cd';R(o,10.4,22.4,12,25.4);c.fillStyle='#ffe6c2';A(o,10.85,23,11.55,24.7);
- c.fillStyle='#2f7a66';D(o,11.2,25.4,.95,1.1);
- c.strokeStyle='#ece3cd';c.beginPath();c.moveTo(o.x+11.2*o.k,o.y-26.5*o.k);c.lineTo(o.x+11.2*o.k,o.y-27.3*o.k);c.stroke();moon(o,11.2,27.7,.35)}
+/* المسجد: على يسار الطريق، مرسوم من صورته الحقيقية في الأغواط:
+   واجهة قصر بيضاء طويلة، أروقة بأقواس مضاءة بالذهبي، أبراج مربّعة، وقبّة ذهبية مشبّكة */
+const PA=(o,x1,y1,x2,y2,sp)=>{const k=o.k,m=(x1+x2)/2,s1=y1+(y2-y1)*(sp||.62);c.beginPath();c.moveTo(o.x+x1*k,o.y-y1*k);c.lineTo(o.x+x1*k,o.y-s1*k);
+ c.quadraticCurveTo(o.x+x1*k,o.y-y2*k,o.x+m*k,o.y-y2*k);c.quadraticCurveTo(o.x+x2*k,o.y-y2*k,o.x+x2*k,o.y-s1*k);c.lineTo(o.x+x2*k,o.y-y1*k);c.closePath();c.fill()};
+/* قوس مضيء: إطار ذهبي ثم جوف داكن */
+const GA=(o,x1,y1,x2,y2,t)=>{c.save();if(o.k>1){c.shadowColor='rgba(255,180,60,.95)';c.shadowBlur=.9*o.k}c.fillStyle='#ffc457';PA(o,x1,y1,x2,y2);c.restore();
+ const ig=c.createLinearGradient(0,o.y-y2*o.k,0,o.y);ig.addColorStop(0,'#2a1d12');ig.addColorStop(1,'#6b4a26');c.fillStyle=ig;PA(o,x1+t,y1,x2-t,y2-t*1.2)};
+function lamp(o,dx,h){const k=o.k;c.fillStyle='#2b3a33';R(o,dx-.07,0,dx+.07,h);
+ const g=c.createRadialGradient(o.x+dx*k,o.y-h*k,0,o.x+dx*k,o.y-h*k,1.6*k);g.addColorStop(0,'rgba(120,255,170,.85)');g.addColorStop(.25,'rgba(60,220,130,.35)');g.addColorStop(1,'rgba(60,220,130,0)');
+ c.fillStyle=g;c.fillRect(o.x+(dx-1.6)*k,o.y-(h+1.6)*k,3.2*k,3.2*k);c.fillStyle='#d9ffe6';c.beginPath();c.arc(o.x+dx*k,o.y-h*k,Math.max(1,.22*k),0,7);c.fill()}
+function mosque(P,z){if(z<2)return;const o=U(P,-WD.HW-19,z),k=o.k;if(k<.4)return;
+ /* ضوء ذهبي على الأرض */
+ const gl=c.createRadialGradient(o.x,o.y,0,o.x,o.y,20*k);gl.addColorStop(0,'rgba(255,190,90,.35)');gl.addColorStop(1,'rgba(255,190,90,0)');c.fillStyle=gl;c.fillRect(o.x-20*k,o.y-6*k,40*k,8*k);
+ const W='#ece3d1',Wd='#d6cab2',Ws='#c7b99d';
+ /* الكتلة الخلفية والجدار العلوي بنوافذه الصغيرة */
+ c.fillStyle=W;R(o,-15.5,0,15.5,9.4);c.fillStyle=Wd;R(o,-15.5,9.1,15.5,9.6);
+ c.fillStyle=Ws;for(const sd of[-1,1])for(let g=0;g<3;g++){const x0=sd>0?8+g*2.2:-10-g*2.2;for(let w=0;w<3;w++)R(o,x0+w*.55,6.6,x0+w*.55+.32,7.6)}
+ /* الأبراج المربّعة */
+ const tower=(x1,x2,h)=>{c.fillStyle=W;R(o,x1,0,x2,h);c.fillStyle=Wd;R(o,x1-.25,h-.5,x2+.25,h);R(o,x2-(x2-x1)*.22,0,x2,h-.5);c.fillStyle=W;R(o,x1-.35,h,x2+.35,h+.35);
+  c.fillStyle=Ws;PA(o,x1+(x2-x1)*.3,h-4.2,x2-(x2-x1)*.3,h-1.6)};
+ tower(-16.8,-13.6,10.6);tower(13.6,16.8,10.6);
+ /* الرواق السفلي بأقواس صغيرة مضيئة */
+ c.fillStyle=W;R(o,-13.6,0,-5.6,5.6);R(o,5.6,0,13.6,5.6);c.fillStyle=Wd;R(o,-13.6,5.3,-5.6,5.6);R(o,5.6,5.3,13.6,5.6);
+ for(let i=0;i<5;i++){GA(o,-13.2+i*1.55,0,-12+i*1.55,4.3,.16);GA(o,6+i*1.55,0,7.2+i*1.55,4.3,.16)}
+ /* الأبراج المحيطة بالمدخل */
+ tower(-7.6,-5.2,11.8);tower(5.2,7.6,11.8);
+ /* المدخل الكبير بثلاثة أقواس */
+ c.fillStyle=W;R(o,-5.2,0,5.2,8.6);c.fillStyle=Wd;R(o,-5.4,8.3,5.4,8.8);
+ c.fillStyle='rgba(255,196,87,.18)';R(o,-4.9,.1,4.9,8.2);
+ for(let i=0;i<3;i++)GA(o,-4.5+i*3.1,0,-2.3+i*3.1,7.2,.22);
+ /* الأسطوانة بنوافذها ثم القبّة الذهبية المشبّكة */
+ c.fillStyle='#5a4630';R(o,-4.2,9.6,4.2,11.6);c.fillStyle='#ffc457';R(o,-4.4,11.4,4.4,11.8);
+ c.fillStyle='#ffdf8e';for(let i=0;i<9;i++)PA(o,-3.7+i*.85,9.9,-3.3+i*.85,11.1);
+ const dx=o.x,dy=o.y-11.8*k,rx=4.1*k,ry=4.5*k;
+ c.save();c.beginPath();c.ellipse(dx,dy,rx,ry,0,Math.PI,0);c.closePath();
+ const dg=c.createLinearGradient(dx-rx,dy-ry,dx+rx,dy);dg.addColorStop(0,'#ffe08a');dg.addColorStop(.45,'#e9a93a');dg.addColorStop(1,'#8a5a18');c.fillStyle=dg;c.fill();c.clip();
+ if(k>1.2){c.strokeStyle='rgba(70,45,10,.55)';c.lineWidth=Math.max(.6,.09*k);c.beginPath();const st=.85*k;
+  for(let t=-rx*2;t<rx*2;t+=st){c.moveTo(dx+t,dy);c.lineTo(dx+t+ry*1.1,dy-ry*1.1);c.moveTo(dx+t,dy);c.lineTo(dx+t-ry*1.1,dy-ry*1.1)}c.stroke()}
+ c.restore();
+ const hg=c.createRadialGradient(dx,dy-ry*.5,0,dx,dy-ry*.5,rx*2.2);hg.addColorStop(0,'rgba(255,200,90,.22)');hg.addColorStop(1,'rgba(255,200,90,0)');c.fillStyle=hg;c.fillRect(dx-rx*2.2,dy-ry*2.2,rx*4.4,ry*2.6);
+ c.fillStyle='#ffc457';c.beginPath();c.arc(dx,dy-ry-.35*k,Math.max(1,.32*k),0,7);c.fill();R(o,-.08,16.3,.08,17.4);
+ c.strokeStyle='#ffc457';c.lineWidth=Math.max(1,.14*k);c.beginPath();c.arc(dx,o.y-17.9*k,.38*k,-Math.PI*.35,Math.PI*1.35);c.stroke();
+ /* أعمدة الإنارة الخضراء أمام المسجد */
+ lamp(o,-10.5,4.6);lamp(o,-.2,4.6);lamp(o,10.2,4.6)}
+/* جامعة الأغواط: بين مبنى N1 والطريق */
+function univ(P,z){if(z<2)return;const o=U(P,WD.HW+11,z),k=o.k;if(k<.4)return;
+ glow(o,0,13);
+ c.fillStyle='#e4e0d6';R(o,-9,0,9,7.6);c.fillStyle='#cbc5b7';R(o,6,0,9,7.6);c.fillStyle='#b9b2a2';R(o,-9.2,7.4,9.2,7.9);
+ for(let f=0;f<2;f++)for(let i=0;i<10;i++){if(i>=4&&i<=5)continue;c.fillStyle=rnd(f*11+i+40)>.35?'#e9f1f8':'#4a5361';R(o,-8.3+i*1.7,1.4+f*3,-7.3+i*1.7,3.4+f*3)}
+ /* المدخل الأوسط الأعلى بواجهة زجاجية وأعمدة */
+ c.fillStyle='#ecE8df';R(o,-2.6,0,2.6,9.6);c.fillStyle='#1f4f6e';R(o,-2.1,.1,2.1,8.2);
+ c.fillStyle='rgba(190,225,255,.5)';for(let i=0;i<4;i++)R(o,-1.95+i*1.05,.2,-1.15+i*1.05,8);
+ c.fillStyle='#f2efe8';for(let i=0;i<5;i++)R(o,-2.3+i*1.15,0,-2.05+i*1.15,8.2);
+ c.fillStyle='#0f3d2e';R(o,-2.8,8.3,2.8,9.5);
+ if(k>2.4){c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.direction='rtl';c.font=`700 ${.72*k}px Tajawal,Tahoma,sans-serif`;c.fillText('جامعة الأغواط',o.x,o.y-8.9*k)}
+ /* العلم الوطني */
+ c.fillStyle='#9a9a9a';R(o,-.06,9.5,.06,12.6);c.fillStyle='#0a7a3f';R(o,.06,11.3,.76,12.4);c.fillStyle='#fff';R(o,.76,11.3,1.46,12.4);
+ c.strokeStyle='#d21034';c.lineWidth=Math.max(.6,.09*k);c.beginPath();c.arc(o.x+.76*k,o.y-11.85*k,.32*k,-Math.PI*.6,Math.PI*.6,true);c.stroke()}
 /* مبنى N1: مقابل المسجد، على يمين الطريق */
-function office(P,z){if(z<2)return;const o=U(P,WD.HW+19,z);if(o.k<.4)return;
+function office(P,z){if(z<2)return;const o=U(P,WD.HW+25,z);if(o.k<.4)return;
  glow(o,0,14);
  c.fillStyle='#1f2026';R(o,-8,0,8,15.4);c.fillStyle='#17181d';R(o,4.5,0,8,15.4);
  c.fillStyle='#e30613';R(o,-8,0,-7.4,15.4);
